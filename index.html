@@ -1,14 +1,568 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="light dark">
-  <title>My Daily News</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>The Daily Brief | Understand the World</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --text: #182230;
+      --muted: #687386;
+      --border: #e5e8ee;
+      --accent: #a65d35;
+      --soft: #f4ebe5;
+      --nav: #ffffff;
+    }
+
+    body.dark {
+      --bg: #101827;
+      --surface: #192536;
+      --text: #edf2f7;
+      --muted: #a5b1c2;
+      --border: #2c3a4d;
+      --accent: #e6a477;
+      --soft: #302b2b;
+      --nav: #192536;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+      transition: background .2s, color .2s;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button, input { font: inherit; }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: -.7px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: bold;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 55px 0 35px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { font-family: Georgia, serif; }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 55px);
+      line-height: 1.12;
+      max-width: 700px;
+      margin: 13px 0;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 16px;
+    }
+
+    .edition-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 15px 0 55px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .stat .number {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      font-weight: bold;
+      display: block;
+    }
+
+    .stat .label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section { margin-bottom: 55px; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 15px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 13px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      font-size: 27px;
+      margin: 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 5px 0 0;
+    }
+
+    .section-number {
+      color: var(--accent);
+      font-family: Georgia, serif;
+      font-size: 23px;
+    }
+
+    .empty-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 12px;
+    }
+
+    .empty-card h3 {
+      margin: 0 0 7px;
+      font-size: 19px;
+    }
+
+    .empty-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--soft);
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .learning {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .learning h3 {
+      font-size: 25px;
+      margin: 8px 0;
+    }
+
+    .learning p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .lesson-meta {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 18px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 500px;
+      padding: 13px 15px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin: 5px 0 15px;
+      outline: none;
+    }
+
+    .search-box:focus { border-color: var(--accent); }
+
+    .glossary-result {
+      background: var(--surface);
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 9px;
+    }
+
+    .glossary-result strong { display: block; }
+
+    .glossary-result p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hidden { display: none; }
+
+    .archive-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 650px) {
+      .topbar {
+        flex-wrap: wrap;
+        padding: 13px 0;
+      }
+
+      nav {
+        order: 3;
+        width: 100%;
+        gap: 17px;
+        overflow-x: auto;
+        padding-bottom: 5px;
+      }
+
+      nav a { white-space: nowrap; }
+
+      .hero { padding-top: 38px; }
+
+      .stats { gap: 8px; }
+
+      .stat { padding: 12px; }
+
+      .stat .number { font-size: 23px; }
+
+      .stat .label { font-size: 11px; }
+
+      .section-heading h2 { font-size: 22px; }
+
+      .learning { padding: 19px; }
+    }
+  </style>
 </head>
-<body style="font: 20px/1.6 sans-serif; padding: 1rem">
-  <h1>My Daily News</h1>
-  <p>It works! The first edition is coming soon.</p>
+
+<body>
+<header>
+  <div class="container topbar">
+    <a class="brand" href="#">The Daily<span>Brief.</span></a>
+
+    <button class="theme-btn" id="themeToggle"
+      aria-label="Toggle dark mode">🌙 Dark mode</button>
+
+    <nav>
+      <a href="#politics">Politics</a>
+      <a href="#economy">Economy</a>
+      <a href="#world">World</a>
+      <a href="#history">History</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#archive">Archive</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <div class="eyebrow">Your personal news companion</div>
+    <h1>Understand the world, one day at a time.</h1>
+    <p>
+      Important news explained in simple English.
+      Understand what's happening today, why it matters,
+      and how the past connects to the present.
+    </p>
+
+    <div class="edition-meta">
+      <span id="todayDate">Today's edition</span>
+      <span>☕ 15-minute read</span>
+      <span>📍 India edition</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="number">04</span>
+      <span class="label">Indian politics stories</span>
+    </div>
+    <div class="stat">
+      <span class="number">03</span>
+      <span class="label">Business & economy stories</span>
+    </div>
+    <div class="stat">
+      <span class="number">03</span>
+      <span class="label">World news stories</span>
+    </div>
+  </div>
+
+  <section id="politics">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">Section 01</div>
+        <h2>Indian Politics</h2>
+        <p>Understand India's government, policies and political developments.</p>
+      </div>
+      <span class="section-number">01</span>
+    </div>
+    <div class="empty-card">
+      <span class="tag">Coming with RSS integration</span>
+      <h3>Your political briefing will appear here.</h3>
+      <p>Stories will include simple explanations, background, important people and parties, and original sources.</p>
+    </div>
+  </section>
+
+  <section id="economy">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">Section 02</div>
+        <h2>Business & Economy</h2>
+        <p>Make sense of markets, businesses, budgets and India's economy.</p>
+      </div>
+      <span class="section-number">02</span>
+    </div>
+    <div class="empty-card">
+      <span class="tag">Coming with RSS integration</span>
+      <h3>Your business briefing will appear here.</h3>
+      <p>Learn what economic developments mean for businesses, workers and ordinary people.</p>
+    </div>
+  </section>
+
+  <section id="world">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">Section 03</div>
+        <h2>World News</h2>
+        <p>Ten minutes of understanding what's happening around the world.</p>
+      </div>
+      <span class="section-number">03</span>
+    </div>
+    <div class="empty-card">
+      <span class="tag">Coming with RSS integration</span>
+      <h3>Your international briefing will appear here.</h3>
+      <p>Important global developments, explained with context and links to original reporting.</p>
+    </div>
+  </section>
+
+  <section id="history">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">Learn something every day</div>
+        <h2>Indian History Classroom</h2>
+        <p>Five minutes a day. Start from the beginning and build your understanding.</p>
+      </div>
+    </div>
+
+    <div class="learning">
+      <span class="tag">Lesson 01 · Starting point</span>
+      <h3>India before Independence</h3>
+      <p>
+        Begin your journey by understanding British rule,
+        the freedom movement and the events that eventually
+        led to India's Independence in 1947.
+      </p>
+      <div class="lesson-meta">NEXT: INDIA'S INDEPENDENCE · 15 AUGUST 1947</div>
+    </div>
+  </section>
+
+  <section id="glossary">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">Build your vocabulary</div>
+        <h2>Political & Economic Glossary</h2>
+        <p>Look up unfamiliar terms and understand them in plain English.</p>
+      </div>
+    </div>
+
+    <input class="search-box" id="glossarySearch"
+      type="search" placeholder="Search terms, e.g. Parliament..."
+      aria-label="Search glossary">
+
+    <div id="glossaryItems">
+      <div class="glossary-result">
+        <strong>Constitution</strong>
+        <p>The fundamental set of rules and principles that defines how a country is governed.</p>
+      </div>
+      <div class="glossary-result">
+        <strong>Parliament</strong>
+        <p>India's central law-making institution, consisting of the Lok Sabha and Rajya Sabha, along with the President.</p>
+      </div>
+      <div class="glossary-result">
+        <strong>Coalition Government</strong>
+        <p>A government formed by two or more political parties working together.</p>
+      </div>
+      <div class="glossary-result">
+        <strong>GDP</strong>
+        <p>Gross Domestic Product: the total value of goods and services produced within a country during a period.</p>
+      </div>
+      <div class="glossary-result">
+        <strong>Inflation</strong>
+        <p>A general rise in prices over time, which reduces the purchasing power of money.</p>
+      </div>
+    </div>
+    <p id="noResults" class="hidden" style="color:var(--muted)">
+      No matching terms found.
+    </p>
+  </section>
+
+  <section id="archive">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">Look back and learn</div>
+        <h2>Past Editions</h2>
+        <p>Revisit previous briefings and connect the dots over time.</p>
+      </div>
+    </div>
+    <div class="archive-card">
+      Your daily editions will be saved here automatically once the
+      publishing system is connected.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>The Daily Brief.</strong>
+    <p>Stay informed. Think critically. Understand deeply.</p>
+    <p>News sources will be credited. Facts and opinions will be distinguished.</p>
+  </div>
+</footer>
+
+<script>
+  // Dark mode
+  const themeToggle = document.getElementById("themeToggle");
+
+  if (localStorage.getItem("dailyBriefTheme") === "dark") {
+    document.body.classList.add("dark");
+  }
+
+  function updateThemeButton() {
+    const isDark = document.body.classList.contains("dark");
+    themeToggle.textContent = isDark ? "☀️ Light mode" : "🌙 Dark mode";
+  }
+
+  updateThemeButton();
+
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    const theme = document.body.classList.contains("dark")
+      ? "dark" : "light";
+    localStorage.setItem("dailyBriefTheme", theme);
+    updateThemeButton();
+  });
+
+  // Current date in Indian time
+  document.getElementById("todayDate").textContent =
+    new Intl.DateTimeFormat("en-IN", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "Asia/Kolkata"
+    }).format(new Date());
+
+  // Search glossary
+  const glossarySearch = document.getElementById("glossarySearch");
+  const glossaryItems = document.querySelectorAll(".glossary-result");
+  const noResults = document.getElementById("noResults");
+
+  glossarySearch.addEventListener("input", () => {
+    const query = glossarySearch.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    glossaryItems.forEach(item => {
+      const matches = item.textContent.toLowerCase().includes(query);
+      item.classList.toggle("hidden", !matches);
+      if (matches) visibleCount++;
+    });
+
+    noResults.classList.toggle("hidden", visibleCount > 0);
+  });
+</script>
 </body>
 </html>
