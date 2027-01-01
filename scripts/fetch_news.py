@@ -26,20 +26,31 @@ def clean_text(value):
     return re.sub(r"\s+", " ", value).strip()
 
 
+
 def fetch_feed(feed):
-    """Fetch and parse one RSS or Atom feed."""
+    """Fetch and diagnose one RSS or Atom feed."""
     request = Request(
         feed["url"],
-        headers={"User-Agent": "TheDailyBrief/1.0 RSS Reader"}
+        headers={
+            "User-Agent": "Mozilla/5.0 (compatible; DailyBrief/1.0)",
+            "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*"
+        }
     )
 
     with urlopen(request, timeout=TIMEOUT_SECONDS) as response:
         content = response.read()
+        print("HTTP status:", response.status)
+        print("Content type:", response.headers.get("Content-Type"))
+        print("Final URL:", response.geturl())
 
     parsed = feedparser.parse(content)
 
+    print("Entries found:", len(parsed.entries))
+    print("Parser warning:", getattr(parsed, "bozo_exception", None))
+    print("Response preview:", content[:250])
+
     if not parsed.entries:
-        raise ValueError("No articles found in feed")
+        raise ValueError("No articles found. Check diagnostic output above.")
 
     return parsed.entries
 
