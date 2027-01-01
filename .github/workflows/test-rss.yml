@@ -1,0 +1,59 @@
+
+name: Test RSS News Collector
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-news:
+    name: Fetch and test RSS feeds
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run RSS news collector
+        run: python scripts/fetch_news.py
+
+      - name: Display collection results
+        run: |
+          python - <<'PY'
+          import json
+
+          with open("data/latest-news.json", encoding="utf-8") as f:
+              data = json.load(f)
+
+          print("Total stories:", data["total_stories"])
+
+          for category, stories in data["categories"].items():
+              print(f"\n{category}: {len(stories)} stories")
+              for story in stories[:3]:
+                  print("-", story["title"])
+                  print("  Source:", story["source"])
+
+          print("\nFailed feeds:", len(data["failed_feeds"]))
+          for feed in data["failed_feeds"]:
+              print("-", feed["name"], ":", feed["error"])
+          PY
+
+      - name: Upload collected news
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-news-test
+          path: data/latest-news.json
+          if-no-files-found: error
+          retention-days: 7
