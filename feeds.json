@@ -2,14 +2,14 @@
 {
   "feeds": [
     {
-      "name": "Indian Express - Politics",
+      "name": "Hindustan Times - Politics",
       "category": "indian_politics",
-      "url": "https://indianexpress.com/section/politics/feed/"
+      "url": "https://www.hindustantimes.com/feeds/rss/politics/rssfeed.xml"
     },
     {
-      "name": "Indian Express - Political Pulse",
+      "name": "Hindustan Times - India News",
       "category": "indian_politics",
-      "url": "https://indianexpress.com/section/political-pulse/feed/"
+      "url": "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml"
     },
     {
       "name": "The Hindu - National",
