@@ -2,9 +2,9 @@
 {
   "feeds": [
     {
-      "name": "Hindustan Times - Politics",
+      "name": "NDTV - India News",
       "category": "indian_politics",
-      "url": "https://www.hindustantimes.com/feeds/rss/politics/rssfeed.xml"
+      "url": "https://feeds.feedburner.com/ndtvnews-india-news"
     },
     {
       "name": "Hindustan Times - India News",
