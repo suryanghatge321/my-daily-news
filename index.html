@@ -327,6 +327,46 @@
 
       .learning { padding: 19px; }
     }
+    
+.story-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 13px;
+}
+
+.story-card h3 {
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 5px 0 10px;
+}
+
+.story-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 14px;
+}
+
+.story-link {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.story-source {
+  font-weight: bold;
+}
+
   </style>
 </head>
 
@@ -390,10 +430,8 @@
       </div>
       <span class="section-number">01</span>
     </div>
-    <div class="empty-card">
-      <span class="tag">Coming with RSS integration</span>
-      <h3>Your political briefing will appear here.</h3>
-      <p>Stories will include simple explanations, background, important people and parties, and original sources.</p>
+    <div id="politicsStories">
+      <div class="empty-card">Loading politics stories...</div>
     </div>
   </section>
 
@@ -406,10 +444,8 @@
       </div>
       <span class="section-number">02</span>
     </div>
-    <div class="empty-card">
-      <span class="tag">Coming with RSS integration</span>
-      <h3>Your business briefing will appear here.</h3>
-      <p>Learn what economic developments mean for businesses, workers and ordinary people.</p>
+    <div id="economyStories">
+      <div class="empty-card">Loading business stories...</div>
     </div>
   </section>
 
@@ -422,10 +458,8 @@
       </div>
       <span class="section-number">03</span>
     </div>
-    <div class="empty-card">
-      <span class="tag">Coming with RSS integration</span>
-      <h3>Your international briefing will appear here.</h3>
-      <p>Important global developments, explained with context and links to original reporting.</p>
+    <div id="worldStories">
+      <div class="empty-card">Loading world stories...</div>
     </div>
   </section>
 
@@ -563,6 +597,130 @@
 
     noResults.classList.toggle("hidden", visibleCount > 0);
   });
+  
+// Load news collected by GitHub Actions
+async function loadDailyNews() {
+  const containers = {
+    indian_politics: {
+      id: "politicsStories",
+      limit: 4
+    },
+    business_economy: {
+      id: "economyStories",
+      limit: 3
+    },
+    world: {
+      id: "worldStories",
+      limit: 3
+    }
+  };
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  function formatDate(value) {
+    if (!value) return "Date unavailable";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+      return "Date unavailable";
+    }
+
+    return new Intl.DateTimeFormat("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "Asia/Kolkata"
+    }).format(date);
+  }
+
+  try {
+    const response = await fetch(
+      "data/latest-news.json?v=" + Date.now()
+    );
+
+    if (!response.ok) {
+      throw new Error("News file could not be loaded");
+    }
+
+    const news = await response.json();
+
+    for (const [category, config] of Object.entries(containers)) {
+      const container = document.getElementById(config.id);
+
+      if (!container) continue;
+
+      const stories = [...(news.categories?.[category] || [])];
+
+      stories.sort((a, b) => {
+        return new Date(b.published_at || 0) -
+               new Date(a.published_at || 0);
+      });
+
+      const selected = stories.slice(0, config.limit);
+
+      if (!selected.length) {
+        container.innerHTML =
+          '<div class="empty-card">No stories available in this category yet.</div>';
+        continue;
+      }
+
+      container.innerHTML = selected.map(story => `
+        <article class="story-card">
+          <span class="tag">${escapeHTML(category.replace("_", " "))}</span>
+
+          <h3>${escapeHTML(story.title)}</h3>
+
+          <p>${escapeHTML(
+            story.description || "The RSS feed did not provide a description. Visit the original article for details."
+          )}</p>
+
+          <div class="story-meta">
+            <span class="story-source">${escapeHTML(story.source)}</span>
+            <span>${escapeHTML(formatDate(story.published_at))}</span>
+          </div>
+
+          <p>
+            <a class="story-link"
+               href="${escapeHTML(story.url)}"
+               target="_blank"
+               rel="noopener noreferrer">
+              Read original article →
+            </a>
+          </p>
+        </article>
+      `).join("");
+    }
+
+    console.log("Daily news loaded successfully.");
+
+  } catch (error) {
+    console.error("News loading error:", error);
+
+    for (const config of Object.values(containers)) {
+      const container = document.getElementById(config.id);
+
+      if (container) {
+        container.innerHTML = `
+          <div class="empty-card">
+            News could not be loaded. Please try again later.
+          </div>
+        `;
+      }
+    }
+  }
+}
+
+loadDailyNews();
+
 </script>
 </body>
 </html>
