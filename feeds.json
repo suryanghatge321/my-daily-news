@@ -1,0 +1,40 @@
+
+{
+  "feeds": [
+    {
+      "name": "Indian Express - Politics",
+      "category": "indian_politics",
+      "url": "https://indianexpress.com/section/politics/feed/"
+    },
+    {
+      "name": "Indian Express - Political Pulse",
+      "category": "indian_politics",
+      "url": "https://indianexpress.com/section/political-pulse/feed/"
+    },
+    {
+      "name": "The Hindu - National",
+      "category": "indian_politics",
+      "url": "https://www.thehindu.com/news/national/feeder/default.rss"
+    },
+    {
+      "name": "Economic Times - Economy",
+      "category": "business_economy",
+      "url": "https://economictimes.indiatimes.com/rssfeeds/1373380680.cms"
+    },
+    {
+      "name": "Economic Times - Business",
+      "category": "business_economy",
+      "url": "https://economictimes.indiatimes.com/rssfeeds/13352306.cms"
+    },
+    {
+      "name": "BBC - World News",
+      "category": "world",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+    },
+    {
+      "name": "The Guardian - World",
+      "category": "world",
+      "url": "https://www.theguardian.com/world/rss"
+    }
+  ]
+}
