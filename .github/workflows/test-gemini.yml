@@ -1,0 +1,16 @@
+name: Test Gemini
+on: workflow_dispatch
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello to Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          curl --fail-with-body -sS https://generativelanguage.googleapis.com/v1beta/interactions \
+            -H "x-goog-api-key: $GEMINI_API_KEY" \
+            -H "Content-Type: application/json" \
+            -H "Api-Revision: 2026-05-20" \
+            -d '{"model":"gemini-3.5-flash-lite","input":"Reply with: Namaste, your key works"}'
