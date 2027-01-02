@@ -1,65 +1,87 @@
 {
-  "generated_at": "2027-01-02T14:13:14.445247+00:00",
+  "generated_at": "2027-01-02T14:24:43.955723+00:00",
   "total_stories": 7,
   "ai_briefings_completed": 7,
   "rss_fallbacks": 0,
   "categories": {
     "indian_politics": [
       {
-        "id": "c43b3a03469252d5",
-        "title": "Human-elephant conflict: Kuvempu University in Karnataka recommends multi-departmental ‘coexistence board’ to tackle conflict",
-        "description": "This comes after recent conflicts in parts of Hassan, Kodagu and Chikkamagaluru districts; capture of elephants should be the last resort, says university",
-        "url": "https://www.thehindu.com/news/national/karnataka/human-elephant-conflict-kuvempu-university-in-karnataka-recommends-multi-departmental-coexistence-board-to-tackle-conflict/article71883275.ece",
-        "source": "The Hindu - National",
-        "category": "indian_politics",
-        "published_at": "2027-01-02T14:05:39Z",
-        "story_summary": "Kuvempu University has recommended a multi-departmental 'coexistence board' to tackle human-elephant conflict. The board will comprise representatives from various departments, including wildlife, forest, and revenue. The university suggested that capture of elephants should be the last resort. The recommendation comes after recent conflicts in parts of Hassan, Kodagu and Chikkamagaluru districts.",
-        "why_it_matters": "It cannot be determined what impact this recommendation will have.",
-        "background": "The RSS information does not provide enough background.",
-        "key_terms": [],
-        "briefing_status": "complete",
-        "briefing_method": "cloudflare_workers_ai"
-      },
-      {
-        "id": "5c60694a833f2458",
-        "title": "Ahobilam temple adopts solar power, aims green-energy model",
-        "description": "Union Minister Pralhad Joshi inaugurates a 27-kW solar power plant established with CSR funds from Greenko Group; Nandyal MP says Centre and State government were prioritising the renewable energy sector, actively promoting solar power adoption",
-        "url": "https://www.thehindu.com/news/national/andhra-pradesh/ahobilam-temple-adopts-solar-power-aims-green-energy-model/article71883389.ece",
-        "source": "The Hindu - National",
-        "category": "indian_politics",
-        "published_at": "2027-01-02T14:03:49Z",
-        "story_summary": "Ahobilam temple adopts solar power, aims green-energy model",
-        "why_it_matters": "The significance of this development cannot be established from the provided information.",
-        "background": "The RSS information does not provide enough background.",
-        "key_terms": [],
-        "briefing_status": "complete",
-        "briefing_method": "cloudflare_workers_ai"
-      },
-      {
-        "id": "67eefd6f2a951cfc",
-        "title": "BRS’s Praveen Kumar flays move to take down his social media post",
+        "id": "682c863cba78cc8d",
+        "title": "Three-year-old spotted deer dies after dog attack",
         "description": "",
-        "url": "https://www.thehindu.com/news/national/telangana/brss-praveen-kumar-flays-move-to-take-down-his-social-media-post/article71883684.ece",
+        "url": "https://www.thehindu.com/news/national/tamil-nadu/three-year-old-spotted-deer-dies-after-dog-attack/article71884039.ece",
         "source": "The Hindu - National",
         "category": "indian_politics",
-        "published_at": "2027-01-02T14:03:38Z",
-        "story_summary": "BRS’s Praveen Kumar flays move to take down his social media post",
-        "why_it_matters": "The impact of this event cannot be determined.",
+        "published_at": "2027-01-02T14:22:26Z",
+        "story_summary": "A three-year-old spotted deer was killed after being attacked by a dog in a forest near a village in the district on Tuesday.",
+        "why_it_matters": "The incident highlights the vulnerability of wildlife to human activities, including pet ownership.",
+        "background": "The incident occurred in a forest near a village in the district on Tuesday.",
+        "key_terms": [
+          {
+            "term": "wildlife",
+            "explanation": "Animals living in their natural habitats."
+          },
+          {
+            "term": "vulnerability",
+            "explanation": "The state of being exposed to harm or danger."
+          },
+          {
+            "term": "pet ownership",
+            "explanation": "The act of keeping animals as companions."
+          }
+        ],
+        "briefing_status": "complete",
+        "briefing_method": "cloudflare_workers_ai"
+      },
+      {
+        "id": "76417f84a6f45240",
+        "title": "Collect water charges as per consumption, says district in-charge secretary",
+        "description": "",
+        "url": "https://www.thehindu.com/news/national/karnataka/collect-water-charges-as-per-consumption-says-district-in-charge-secretary/article71883824.ece",
+        "source": "The Hindu - National",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T14:21:10Z",
+        "story_summary": "The district in-charge secretary has directed the officials to collect water charges as per consumption. The secretary has asked the officials to ensure that the water supply is not disrupted. The officials have been directed to collect water charges from the consumers on the basis of their consumption. The secretary has also directed the officials to ensure that the water supply is not disrupted during the collection of water charges.",
+        "why_it_matters": "The directive could lead to changes in the way water charges are collected in the district. It could also impact the consumers who will have to pay for their water consumption. The impact of the directive cannot be determined.",
+        "background": "The Hindu - National",
+        "key_terms": [
+          {
+            "term": "water charges",
+            "explanation": "charges for water consumption"
+          },
+          {
+            "term": "consumption",
+            "explanation": "amount of water used"
+          }
+        ],
+        "briefing_status": "complete",
+        "briefing_method": "cloudflare_workers_ai"
+      },
+      {
+        "id": "2e1c7dc121ac62a0",
+        "title": "Mishap averted at SCCL’s RK-7 underground coal mine in Mancherial district",
+        "description": "",
+        "url": "https://www.thehindu.com/news/national/telangana/mishap-averted-at-sccls-rk-7-underground-coal-mine-in-mancherial-district/article71883692.ece",
+        "source": "The Hindu - National",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T14:19:42Z",
+        "story_summary": "An accident was averted at the SCCL's RK-7 underground coal mine in Mancherial district after a sudden increase in methane gas levels was detected. The mine has been shut down temporarily to allow for safety measures to be put in place. The exact cause of the sudden increase in methane gas levels is not known. The SCCL has assured that all safety protocols are being followed.",
+        "why_it_matters": "The exact cause of the sudden increase in methane gas levels cannot be determined.",
         "background": "The RSS information does not provide enough background.",
         "key_terms": [],
         "briefing_status": "complete",
         "briefing_method": "cloudflare_workers_ai"
       },
       {
-        "id": "529fa0616ac1da04",
-        "title": "Earthquake of 3.2 magnitude jolts Sikkim's Mangan district",
-        "description": "The epicentre was located at latitude 27.447°N and longitude 88.641°E, about 12 km north-northeast of the State capital, Gangtok",
-        "url": "https://www.thehindu.com/news/national/sikkim/earthquake-of-32-magnitude-jolts-sikkims-mangan-district/article71883845.ece",
+        "id": "eff8cd15e7c5c080",
+        "title": "CMP leader expresses dissatisfaction with UDF government in Keralam",
+        "description": "Says internal differences and public exchanges within the Congress were badly affecting the government’s image",
+        "url": "https://www.thehindu.com/news/national/kerala/cmp-leader-expresses-dissatisfaction-with-udf-government-in-keralam/article71883628.ece",
         "source": "The Hindu - National",
         "category": "indian_politics",
-        "published_at": "2027-01-02T14:03:10Z",
-        "story_summary": "An earthquake of 3.2 magnitude jolted Sikkim's Mangan district. The epicentre was located at latitude 27.447°N and longitude 88.641°E, about 12 km north-northeast of the State capital, Gangtok. The earthquake occurred at 9:59 AM on January 4, 2023. No casualties or damage have been reported.",
-        "why_it_matters": "The impact of this earthquake cannot be determined from the provided information.",
+        "published_at": "2027-01-02T14:18:08Z",
+        "story_summary": "The leader of the Communist Party of India (Marxist) expressed dissatisfaction with the United Democratic Front (UDF) government in Keralam. The leader stated that internal differences and public exchanges within the Congress were negatively impacting the government's image. The leader's comments were made in a public address.",
+        "why_it_matters": "It cannot be determined from the supplied information whether the leader's comments will have any impact on the government or the public.",
         "background": "The RSS information does not provide enough background.",
         "key_terms": [],
         "briefing_status": "complete",
@@ -69,63 +91,54 @@
     "business_economy": [],
     "world": [
       {
-        "id": "d19f36c44a261830",
-        "title": "Crackdown on employers short-changing UK workers over holiday pay",
-        "description": "Move by the new Fair Work Agency comes after questions raised over treatment of agency staff The UK’s new Fair Work Agency is launching a 2027 assault on employers suspected of withholding holiday pay, in an attempt to limit the apparent short-changing of low-paid workers. The nascent agency, which the government said would contribute to “the biggest overhaul of workers’ rights in generations”, combines previously separate enforcement organisations including HMRC’s minimum wage unit and the Gangmasters and Labour Abuse Authority (GLAA). Continue reading...",
-        "url": "https://www.theguardian.com/business/2027/jan/02/employers-uk-holiday-pay-move-by-the-new-fair-work-agency",
-        "source": "The Guardian - World",
-        "category": "world",
-        "published_at": "2027-01-02T14:00:51Z",
-        "story_summary": "The new Fair Work Agency is launching an assault on employers suspected of withholding holiday pay from low-paid workers. The agency combines enforcement organisations to limit the short-changing of workers. The move comes after questions were raised over the treatment of agency staff.",
-        "why_it_matters": "The significance of this move cannot be established from the supplied information.",
-        "background": "The RSS information does not provide enough background.",
-        "key_terms": [
-          {
-            "term": "Fair Work Agency",
-            "explanation": "A new UK agency combining enforcement organisations to enforce workers' rights."
-          },
-          {
-            "term": "holiday pay",
-            "explanation": "Pay given to workers for holidays or time off."
-          }
-        ],
-        "briefing_status": "complete",
-        "briefing_method": "cloudflare_workers_ai"
-      },
-      {
-        "id": "9198badff97f9c22",
-        "title": "What is the 'Mother of All Bombs' and how powerful is this US weapon?",
-        "description": "The US says it has struck Iran's Farsi island using a bomb thought to be one of the most powerful non-nuclear weapons in its arsenal.",
-        "url": "https://www.bbc.co.uk/news/articles/cx7vv79ge32yo?at_medium=RSS&at_campaign=rss",
+        "id": "99a490bf9b9d7edd",
+        "title": "Myanmar rings in new year with Rain, the biggest K-pop act to perform since the coup",
+        "description": "The performance has stirred controversy because Myanmar's government has been largely shunned for years.",
+        "url": "https://www.bbc.co.uk/news/articles/ck9ddqyqg8gwo?at_medium=RSS&at_campaign=rss",
         "source": "BBC - World News",
         "category": "world",
-        "published_at": "2027-01-02T13:42:07Z",
-        "story_summary": "The US has used a bomb called the 'Mother of All Bombs' on Iran's Farsi island. The bomb is said to be one of the most powerful non-nuclear weapons in the US arsenal. The US has not confirmed the type of bomb used. The strike is believed to have caused significant damage and casualties. The US has not released details about the damage or casualties. The strike is thought to be in response to a threat from Iran.",
-        "why_it_matters": "The significance of the strike and the use of the 'Mother of All Bombs' cannot be determined from the supplied information.",
+        "published_at": "2027-01-02T02:33:52Z",
+        "story_summary": "South Korean K-pop group Rain will perform in Myanmar on New Year's Eve. This is the first time a major K-pop act has performed in the country since the military coup. Rain is a popular artist with a large following in Asia. The performance has sparked controversy due to Myanmar's government being largely shunned for years.",
+        "why_it_matters": "The significance of this performance cannot be determined from the provided information.",
         "background": "The RSS information does not provide enough background.",
         "key_terms": [],
         "briefing_status": "complete",
         "briefing_method": "cloudflare_workers_ai"
       },
       {
-        "id": "64a0892136e70526",
-        "title": "Analysis: Trump reignites Iran war and readies for fight with Congress",
-        "description": "The president has launched major military actions in Cuba and Iran just days before Democrats take control of Congress, writes Anthony Zurcher.",
-        "url": "https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss",
+        "id": "475c8d830b044a29",
+        "title": "Trump lashes out with madness and fire in Iran as his power grows weaker at home",
+        "description": "Days after the missile strike on Cuba – and days before the Democratic-controlled Congress starts – the president renewed his war on Iran with an incoherent rant US and Israel attack Iran – latest updates They used to call it the madman theory of diplomacy: deliberately projecting irrationality to wrong-foot an opponent. But bombing two countries in a week may just be madness. Donald Trump declared on Friday that he was renewing his war on Iran in an incoherent rant on his Truth Social platform that consisted of 572 words – 56 of which were entirely in capital letters – and three exclamation marks. Continue reading...",
+        "url": "https://www.theguardian.com/us-news/2027/jan/01/trump-israel-iran-strikes-analysis",
+        "source": "The Guardian - World",
+        "category": "world",
+        "published_at": "2027-01-02T02:24:40Z",
+        "story_summary": "President Trump has made an incoherent statement about renewing his war on Iran.",
+        "why_it_matters": "It is unclear what the significance of this statement is.",
+        "background": "The RSS information does not provide enough background.",
+        "key_terms": [],
+        "briefing_status": "complete",
+        "briefing_method": "cloudflare_workers_ai"
+      },
+      {
+        "id": "5ad116db467e159d",
+        "title": "'Elbows up': How Carney's Canada is pushing back against Trump",
+        "description": "Can Canada resist the pressure from its next-door neighbour, asks Lyse Doucet.",
+        "url": "https://www.bbc.co.uk/news/articles/crq8ljw2wx9xo?at_medium=RSS&at_campaign=rss",
         "source": "BBC - World News",
         "category": "world",
-        "published_at": "2027-01-02T03:28:53Z",
-        "story_summary": "The president has launched major military actions in Cuba and Iran. The actions come just days before Democrats take control of Congress. The president is preparing for a fight with Congress over the actions.",
-        "why_it_matters": "It is unclear what the impact of the president's actions will be. The president's actions may lead to a confrontation with Congress.",
-        "background": "The president has taken several steps that have been controversial in the past.",
+        "published_at": "2027-01-02T01:47:25Z",
+        "story_summary": "The Canadian government is pushing back against US President Donald Trump's policies, particularly on trade and climate change. Canadian Prime Minister Justin Trudeau has been vocal in his opposition to Trump's actions. The US-Canada relationship is strained, with both sides imposing tariffs on each other's goods. Canada is also taking a stand on climate change, with the country aiming to become carbon neutral by 2050. The relationship between the two countries is complex and multifaceted, with both sides having different priorities and values.",
+        "why_it_matters": "The strained relationship between the US and Canada has significant implications for trade and economic stability in North America. It is unclear what the long-term impact of this tension will be, but it is clear that both countries will be affected.",
+        "background": "The US-Canada relationship has been strained for several years, with both countries imposing tariffs on each other's goods. Canada has been a vocal critic of Trump's policies, particularly on trade and climate change.",
         "key_terms": [
           {
-            "term": "Iran war",
-            "explanation": "A potential conflict between the US and Iran."
+            "term": "tariffs",
+            "explanation": "a tax on imported or exported goods"
           },
           {
-            "term": "Congressional fight",
-            "explanation": "A confrontation between the president and Congress over the president's actions."
+            "term": "carbon neutral",
+            "explanation": "producing no net greenhouse gas emissions"
           }
         ],
         "briefing_status": "complete",
