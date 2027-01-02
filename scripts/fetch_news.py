@@ -540,12 +540,18 @@ def main():
         "business_economy": [],
         "world": []
     }
+    print("\n--- CATEGORY DIAGNOSTICS ---")
 
     for story in fresh_stories:
         category = story["category"]
 
         if category in categories:
             categories[category].append(story)
+
+    for category, items in categories.items():
+        print(f"{category}: {len(items)} eligible stories")
+
+    print("----------------------------")
 
     # Sort newest first and select homepage stories.
     for category, limit in HOMEPAGE_LIMITS.items():
