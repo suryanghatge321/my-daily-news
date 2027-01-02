@@ -16,6 +16,11 @@ FEEDS_FILE = ROOT / "feeds.json"
 OUTPUT_FILE = ROOT / "data" / "latest-news.json"
 
 MAX_PER_CATEGORY = 20
+HOMEPAGE_LIMITS = {
+    "indian_politics": 4,
+    "business_economy": 3,
+    "world": 3
+}
 TIMEOUT_SECONDS = 20
 
 
