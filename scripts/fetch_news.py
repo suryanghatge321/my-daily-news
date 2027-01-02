@@ -36,6 +36,8 @@ def clean_text(value):
     value = html.unescape(str(value or ""))
     value = re.sub(r"<[^>]+>", " ", value)
     return re.sub(r"\s+", " ", value).strip()
+
+
 def normalize_headline(title):
     """Normalize headlines before comparing them."""
     title = clean_text(title).lower()
@@ -51,15 +53,12 @@ def headlines_are_similar(title1, title2):
     if not first or not second:
         return False
 
-    similarity = SequenceMatcher(
-        None, first, second
-    ).ratio()
-
-    return similarity >= HEADLINE_SIMILARITY_THRESHOLD 
+    similarity = SequenceMatcher(None, first, second).ratio()
+    return similarity >= HEADLINE_SIMILARITY_THRESHOLD
 
 
 def fetch_feed(feed):
-    """Fetch and diagnose one RSS or Atom feed."""
+    """Fetch one RSS or Atom feed."""
     request = Request(
         feed["url"],
         headers={
@@ -173,6 +172,7 @@ def main():
     stories = []
     failed_feeds = []
 
+    # Fetch all configured feeds.
     for feed in config["feeds"]:
         print(f"Fetching: {feed['name']}")
 
@@ -206,19 +206,18 @@ def main():
         if key in seen_urls:
             continue
 
-    # Check for a similar headline in the same category.
-    duplicate_headline = any(
-        existing["category"] == story["category"]
-        and headlines_are_similar(
-            existing["title"],
-            story["title"]
+        duplicate_headline = any(
+            existing["category"] == story["category"]
+            and headlines_are_similar(
+                existing["title"],
+                story["title"]
+            )
+            for existing in unique_stories
         )
-        for existing in unique_stories
-    )
 
-    if not duplicate_headline:
-        seen_urls.add(key)
-        unique_stories.append(story)
+        if not duplicate_headline:
+            seen_urls.add(key)
+            unique_stories.append(story)
 
     # Load previously selected stories.
     seen_stories = load_seen_stories()
@@ -227,7 +226,7 @@ def main():
     freshness_limit = now - timedelta(hours=FRESHNESS_HOURS)
     retention_limit = now - timedelta(days=SEEN_RETENTION_DAYS)
 
-    # Remove old entries from tracking history.
+    # Remove expired tracking history.
     cleaned_history = {}
 
     for story_id, seen_at in seen_stories.items():
@@ -238,42 +237,41 @@ def main():
 
     seen_stories = cleaned_history
 
-    # Keep only fresh, dated, previously unselected stories.
-    
-# Keep only fresh, dated, previously unselected stories.
-fresh_stories = []
+    # Filter fresh, dated and previously unseen stories.
+    fresh_stories = []
 
-missing_dates = 0
-old_stories = 0
-future_stories = 0
-already_seen = 0
-invalid_dates = 0
+    missing_dates = 0
+    old_stories = 0
+    future_stories = 0
+    already_seen = 0
+    invalid_dates = 0
 
-for story in unique_stories:
-    published_date = parse_published_date(story["published_at"])
+    for story in unique_stories:
+        published_date = parse_published_date(story["published_at"])
 
-    if not story["published_at"]:
-        missing_dates += 1
-        continue
+        if not story["published_at"]:
+            missing_dates += 1
+            continue
 
-    if not published_date:
-        invalid_dates += 1
-        continue
+        if not published_date:
+            invalid_dates += 1
+            continue
 
-    if published_date < freshness_limit:
-        old_stories += 1
-        continue
+        if published_date < freshness_limit:
+            old_stories += 1
+            continue
 
-    if published_date > now:
-        future_stories += 1
-        continue
+        if published_date > now:
+            future_stories += 1
+            continue
 
-    if story["id"] in seen_stories:
-        already_seen += 1
-        continue
+        if story["id"] in seen_stories:
+            already_seen += 1
+            continue
 
-    fresh_stories.append(story)
+        fresh_stories.append(story)
 
+    # Display filtering diagnostics.
     print("\n--- STORY FILTER DIAGNOSTICS ---")
     print("Total unique stories:", len(unique_stories))
     print("Missing publication dates:", missing_dates)
@@ -283,7 +281,6 @@ for story in unique_stories:
     print("Already shown:", already_seen)
     print("Fresh and eligible:", len(fresh_stories))
     print("--------------------------------")
-
 
     # Group stories by category.
     categories = {
@@ -314,6 +311,7 @@ for story in unique_stories:
 
     save_seen_stories(seen_stories)
 
+    # Prepare the output JSON.
     result = {
         "generated_at": now.isoformat(),
         "total_stories": sum(len(items) for items in categories.values()),
