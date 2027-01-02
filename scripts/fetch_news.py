@@ -180,8 +180,9 @@ def parse_published_date(value):
         return None
 
 
+
 def generate_briefing(story):
-    """Generate a structured briefing using Cloudflare Workers AI."""
+    """Generate a structured briefing using Cloudflare Workers AI JSON Mode."""
 
     account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
     api_token = os.environ.get("CLOUDFLARE_API_TOKEN")
@@ -199,52 +200,46 @@ def generate_briefing(story):
 
     title = clean_text(story["title"])[:500]
     description = clean_text(story["description"])[:4000]
+    source = clean_text(story.get("source", ""))
 
     prompt = f"""
 You are an educational news briefing assistant for The Daily Brief.
 
-Your task is to explain news in simple, neutral English.
+Create a short, accurate and neutral news briefing.
 
-IMPORTANT ACCURACY RULES:
-1. Use ONLY the information in the supplied headline and RSS description.
-2. Never invent facts, dates, names, statistics or quotations.
-3. Do not assume that an event happened unless the supplied information says so.
-4. Do not present speculation as fact.
-5. Separate confirmed information from possible implications.
-6. If information is insufficient, clearly say so.
-7. Do not invent historical background.
-8. Do not invent explanations for people, organisations or political parties.
-9. Do not explain why something matters using generic assumptions.
-10. If the supplied information does not establish an impact,
-    say that the impact cannot be determined from the information provided.
-11. Never add dates, locations, organisations or events from memory.
-12. Do not repeat the headline just to fill the required sentence count.
-13. Do not generate code, Markdown fences or extra explanations.
-14. Return only the requested JSON object.
-15. Do not return an individual key-term object on its own.
-16. All four top-level fields must be present in the same JSON object.
+STRICT ACCURACY RULES:
+- Use only the supplied headline and RSS description.
+- Never invent facts, dates, names, statistics or quotations.
+- Do not add information from your own knowledge.
+- Do not present speculation as fact.
+- If the information is insufficient, say so.
+- Do not invent historical background.
+- Do not invent details about people, organisations or political parties.
+- Do not make generic claims about why a story matters.
+- If the impact cannot be established, say that it cannot be determined.
+- Do not repeat the headline just to fill space.
+- Do not generate code or conversational explanations.
 
-Return ONLY one valid JSON object.
+FIELD REQUIREMENTS:
 
-Use exactly this structure:
+1. story_summary:
+Write 3 to 4 simple English sentences explaining what happened.
+Do not add unsupported details.
 
-{{
-  "story_summary": "Write 3 to 4 simple English sentences explaining what happened.",
-  "why_it_matters": "Explain why this development may matter. Clearly distinguish possible implications from confirmed facts.",
-  "background": "Provide relevant background only if supported by the supplied information. Otherwise say that the RSS information does not provide enough background.",
-  "key_terms": [
-    {{
-      "term": "Important term",
-      "explanation": "A short and simple explanation supported by the supplied information."
-    }}
-  ]
-}}
+2. why_it_matters:
+Explain the significance only when supported by the supplied information.
+Clearly distinguish possible implications from confirmed facts.
+If significance cannot be established, say so.
 
-KEY TERMS RULES:
-- Include up to 3 useful terms.
-- Each term must have a short explanation.
-- Do not invent definitions that are not supported by the supplied information.
-- Return an empty array if there are no useful terms.
+3. background:
+Provide background only if supported by the supplied information.
+Otherwise write:
+"The RSS information does not provide enough background."
+
+4. key_terms:
+Include up to 3 useful terms with short explanations.
+Do not invent unsupported definitions.
+Use an empty array if there are no useful terms.
 
 HEADLINE:
 {title}
@@ -253,12 +248,53 @@ RSS DESCRIPTION:
 {description}
 
 SOURCE:
-{story["source"]}
+{source}
 """
 
     payload = {
         "prompt": prompt,
-        "max_tokens": AI_MAX_TOKENS
+        "max_tokens": AI_MAX_TOKENS,
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+                "type": "object",
+                "properties": {
+                    "story_summary": {
+                        "type": "string"
+                    },
+                    "why_it_matters": {
+                        "type": "string"
+                    },
+                    "background": {
+                        "type": "string"
+                    },
+                    "key_terms": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "term": {
+                                    "type": "string"
+                                },
+                                "explanation": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "term",
+                                "explanation"
+                            ]
+                        }
+                    }
+                },
+                "required": [
+                    "story_summary",
+                    "why_it_matters",
+                    "background",
+                    "key_terms"
+                ]
+            }
+        }
     }
 
     request = Request(
@@ -276,12 +312,22 @@ SOURCE:
             result = json.loads(response.read().decode("utf-8"))
 
         if not result.get("success"):
-            raise ValueError("Cloudflare returned an unsuccessful response.")
+            raise ValueError(
+                f"Cloudflare API error: {result.get('errors', [])}"
+            )
 
-        ai_text = result.get("result", {}).get("response", "")
+        ai_response = result.get("result", {}).get("response")
 
-        if not ai_text:
-            raise ValueError("Cloudflare returned an empty response.")
+        if isinstance(ai_response, dict):
+            briefing = ai_response
+
+        elif isinstance(ai_response, str) and ai_response.strip():
+            briefing = json.loads(ai_response)
+
+        else:
+            raise ValueError(
+                "Cloudflare returned an empty or unsupported response."
+            )
 
         required_fields = [
             "story_summary",
@@ -289,38 +335,6 @@ SOURCE:
             "background",
             "key_terms"
         ]
-
-        # Extract only a complete briefing JSON object.
-        # Ignore smaller JSON objects such as individual key terms.
-        def extract_json_object(response_text):
-            decoder = json.JSONDecoder()
-
-            for position, character in enumerate(response_text):
-                if character != "{":
-                    continue
-
-                try:
-                    value, _ = decoder.raw_decode(
-                        response_text[position:]
-                    )
-
-                    if (
-                        isinstance(value, dict)
-                        and all(
-                            field in value
-                            for field in required_fields
-                        )
-                    ):
-                        return value
-
-                except json.JSONDecodeError:
-                    continue
-
-            raise ValueError(
-                "No complete briefing JSON object found in AI response."
-            )
-
-        briefing = extract_json_object(ai_text)
 
         if not isinstance(briefing, dict):
             raise ValueError("AI response is not a JSON object.")
@@ -331,14 +345,10 @@ SOURCE:
         ]
 
         if missing_fields:
-            print("AI returned fields:", list(briefing.keys()))
-            print("Missing fields:", missing_fields)
-
             raise ValueError(
-                f"AI response is missing required fields: {missing_fields}"
+                f"AI response is missing fields: {missing_fields}"
             )
 
-        # Validate the three main text fields.
         for field in required_fields[:3]:
             if (
                 not isinstance(briefing[field], str)
@@ -349,28 +359,28 @@ SOURCE:
         if not isinstance(briefing["key_terms"], list):
             raise ValueError("Invalid key_terms format.")
 
-        # Validate and clean the key terms.
         clean_terms = []
 
         for item in briefing["key_terms"][:3]:
             if not isinstance(item, dict):
-                continue
+                raise ValueError("Invalid key-term object.")
 
             term = item.get("term")
             explanation = item.get("explanation")
 
             if (
-                isinstance(term, str)
-                and term.strip()
-                and isinstance(explanation, str)
-                and explanation.strip()
+                not isinstance(term, str)
+                or not term.strip()
+                or not isinstance(explanation, str)
+                or not explanation.strip()
             ):
-                clean_terms.append({
-                    "term": term.strip(),
-                    "explanation": explanation.strip()
-                })
+                raise ValueError("Invalid key-term content.")
 
-        # Save the generated briefing.
+            clean_terms.append({
+                "term": term.strip(),
+                "explanation": explanation.strip()
+            })
+
         story["story_summary"] = briefing["story_summary"].strip()
         story["why_it_matters"] = briefing["why_it_matters"].strip()
         story["background"] = briefing["background"].strip()
@@ -379,24 +389,21 @@ SOURCE:
         story["briefing_status"] = "complete"
         story["briefing_method"] = "cloudflare_workers_ai"
 
-        print(f"AI briefing generated successfully: {story['title']}")
+        print(
+            f"AI briefing generated successfully: {story['title']}"
+        )
 
         return True
 
     except Exception as error:
-            print(f"AI briefing failed for: {story['title']}")
-            print("Reason:", str(error))
+        print(f"AI briefing failed for: {story['title']}")
+        print("Reason:", str(error))
 
-            if "ai_text" in locals() and ai_text:
-                print("DEBUG: Raw AI response:")
-                print(repr(ai_text[:4000]))
+        story["briefing_status"] = "rss_fallback"
+        story["briefing_method"] = "rss_only"
 
-            print("Keeping original RSS information.")
+        return False
 
-            story["briefing_status"] = "rss_fallback"
-            story["briefing_method"] = "rss_only"
-
-            return False
 
 
 def main():
