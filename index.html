@@ -645,33 +645,6 @@
       timeZone: "Asia/Kolkata"
     }).format(new Date());
 
-
-  // Search glossary
-
-  const glossarySearch = document.getElementById("glossarySearch");
-  const glossaryItems = document.querySelectorAll(".glossary-result");
-  const noResults = document.getElementById("noResults");
-
-  glossarySearch.addEventListener("input", () => {
-
-    const query = glossarySearch.value.toLowerCase().trim();
-    let visibleCount = 0;
-
-    glossaryItems.forEach(item => {
-
-      const matches = item.textContent.toLowerCase().includes(query);
-
-      item.classList.toggle("hidden", !matches);
-
-      if (matches) visibleCount++;
-
-    });
-
-    noResults.classList.toggle("hidden", visibleCount > 0);
-
-  });
-
-
   // Load news collected by GitHub Actions
 
   async function loadDailyNews() {
