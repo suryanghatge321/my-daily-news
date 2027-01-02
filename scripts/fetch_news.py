@@ -208,6 +208,7 @@ You are an educational news briefing assistant for The Daily Brief.
 Create a short, accurate and neutral news briefing.
 
 STRICT ACCURACY RULES:
+- Never return an empty string for any field. If information is insufficient, explicitly state that it cannot be determined from the supplied headline and RSS description.
 - Use only the supplied headline and RSS description.
 - Never invent facts, dates, names, statistics or quotations.
 - Do not add information from your own knowledge.
@@ -260,13 +261,16 @@ SOURCE:
                 "type": "object",
                 "properties": {
                     "story_summary": {
-                        "type": "string"
+                        "type": "string",
+                        "minLength": 1
                     },
                     "why_it_matters": {
-                        "type": "string"
+                        "type": "string",
+                        "minLength": 1
                     },
                     "background": {
-                        "type": "string"
+                        "type": "string",
+                        "minLength": 1
                     },
                     "key_terms": {
                         "type": "array",
