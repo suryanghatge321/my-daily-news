@@ -1,5 +1,5 @@
 
-name: Test Cloudflare AI Briefing
+name: Test Cloudflare AI - 10 Stories
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  test-briefing:
+  test-briefings:
     runs-on: ubuntu-latest
 
     steps:
@@ -24,38 +24,122 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
 
-      - name: Test one AI briefing
+      - name: Test 10 AI briefings
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           python - <<'PY'
-          from scripts.fetch_news import generate_briefing
           import json
+          import time
+          from scripts.fetch_news import generate_briefing
 
-          story = {
-              "title": "Reserve Bank of India keeps policy interest rate unchanged",
-              "description": (
-                  "The Reserve Bank of India has kept its policy interest "
-                  "rate unchanged. The decision was announced after its "
-                  "monetary policy review."
-              ),
-              "source": "Test story",
-              "story_summary": None,
-              "why_it_matters": None,
-              "background": None,
-              "key_terms": [],
-              "briefing_status": "pending",
-              "briefing_method": None
-          }
+          stories = [
+              {
+                  "title": "Parliament discusses a proposed national policy",
+                  "description": "Members of Parliament discussed a proposed national policy during a parliamentary session.",
+                  "source": "Test source",
+                  "category": "indian_politics"
+              },
+              {
+                  "title": "Election authorities announce a new voting schedule",
+                  "description": "Election authorities announced a voting schedule for an upcoming election.",
+                  "source": "Test source",
+                  "category": "indian_politics"
+              },
+              {
+                  "title": "Government announces a new public programme",
+                  "description": "The government announced a public programme and outlined its main objectives.",
+                  "source": "Test source",
+                  "category": "indian_politics"
+              },
+              {
+                  "title": "Political parties respond to a policy proposal",
+                  "description": "Several political parties responded to a recently announced policy proposal.",
+                  "source": "Test source",
+                  "category": "indian_politics"
+              },
+              {
+                  "title": "Central bank reviews its monetary policy",
+                  "description": "The central bank reviewed its monetary policy and discussed economic conditions.",
+                  "source": "Test source",
+                  "category": "business_economy"
+              },
+              {
+                  "title": "Company reports changes in quarterly revenue",
+                  "description": "A company reported changes in its quarterly revenue in its latest financial results.",
+                  "source": "Test source",
+                  "category": "business_economy"
+              },
+              {
+                  "title": "Government releases new economic data",
+                  "description": "The government released new economic data covering recent business activity.",
+                  "source": "Test source",
+                  "category": "business_economy"
+              },
+              {
+                  "title": "World leaders meet for international discussions",
+                  "description": "World leaders met to discuss international cooperation and current global issues.",
+                  "source": "Test source",
+                  "category": "world"
+              },
+              {
+                  "title": "International organisation publishes a new report",
+                  "description": "An international organisation published a report discussing developments in several countries.",
+                  "source": "Test source",
+                  "category": "world"
+              },
+              {
+                  "title": "Country announces changes to its trade policy",
+                  "description": "A country announced changes to its trade policy that may affect international commerce.",
+                  "source": "Test source",
+                  "category": "world"
+              }
+          ]
 
-          generate_briefing(story)
+          results = []
 
-          print("\n--- AI BRIEFING TEST RESULT ---")
-          print(json.dumps(story, indent=2, ensure_ascii=False))
+          for index, story in enumerate(stories, start=1):
+              story.update({
+                  "story_summary": None,
+                  "why_it_matters": None,
+                  "background": None,
+                  "key_terms": [],
+                  "briefing_status": "pending",
+                  "briefing_method": None
+              })
 
-          if story["briefing_status"] != "complete":
-              raise SystemExit("AI briefing test failed.")
+              print(f"\nTesting story {index}/10: {story['title']}")
 
-          print("\nSUCCESS: One AI briefing was generated.")
+              success = generate_briefing(story)
+
+              results.append({
+                  "title": story["title"],
+                  "category": story["category"],
+                  "success": success,
+                  "briefing_status": story["briefing_status"],
+                  "briefing_method": story["briefing_method"],
+                  "story_summary": story["story_summary"],
+                  "why_it_matters": story["why_it_matters"],
+                  "background": story["background"],
+                  "key_terms": story["key_terms"]
+              })
+
+              time.sleep(1)
+
+          print("\n========== TEST RESULTS ==========")
+          print(json.dumps(results, indent=2, ensure_ascii=False))
+
+          successful = sum(1 for item in results if item["success"])
+          failed = len(results) - successful
+
+          print("\nSuccessful AI briefings:", successful)
+          print("RSS fallbacks:", failed)
+
+          if failed:
+              raise SystemExit(
+                  "Some AI briefings failed. Check the logs above."
+              )
+
+          print("\nSUCCESS: All 10 AI briefings passed.")
           PY
