@@ -1,6 +1,7 @@
 
 import json
 import re
+import os
 import hashlib
 from difflib import SequenceMatcher
 import html
@@ -179,6 +180,122 @@ def parse_published_date(value):
         return None
 
 
+def generate_briefing(story):
+    """Generate a briefing for one story using Cloudflare Workers AI."""
+
+    account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+    api_token = os.environ.get("CLOUDFLARE_API_TOKEN")
+
+    if not account_id or not api_token:
+        print("Cloudflare credentials missing. Keeping RSS version.")
+        story["briefing_status"] = "rss_fallback"
+        story["briefing_method"] = "rss_only"
+        return
+
+    url = (
+        "https://api.cloudflare.com/client/v4/accounts/"
+        f"{account_id}/ai/run/@cf/meta/llama-3.1-8b-instruct"
+    )
+
+    prompt = f"""
+You are an educational news briefing assistant.
+
+Use ONLY the information in the headline and RSS description below.
+Do not invent facts, dates, names, statistics, quotations or context.
+Do not assume details that are not provided.
+If information is insufficient, clearly say so.
+
+Return ONLY valid JSON with these four fields:
+{{
+  "story_summary": "3 to 4 simple English sentences",
+  "why_it_matters": "Explain why this story may matter, using only supported information",
+  "background": "Give relevant background only if supported. Otherwise say that the RSS information does not provide enough background.",
+  "key_terms": ["term 1", "term 2"]
+}}
+
+Headline: {story["title"]}
+
+RSS description: {story["description"]}
+
+Source: {story["source"]}
+"""
+
+    payload = {
+        "prompt": prompt,
+        "max_tokens": 500
+    }
+
+    request = Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_token}",
+            "Content-Type": "application/json"
+        },
+        method="POST"
+    )
+
+    try:
+        with urlopen(request, timeout=60) as response:
+            result = json.loads(response.read().decode("utf-8"))
+
+        if not result.get("success"):
+            raise ValueError("Cloudflare returned an unsuccessful response.")
+
+        ai_text = result.get("result", {}).get("response", "")
+
+        if not ai_text:
+            raise ValueError("Cloudflare returned an empty response.")
+
+        # Extract the JSON object from the AI response.
+        start = ai_text.find("{")
+        end = ai_text.rfind("}")
+
+        if start == -1 or end == -1:
+            raise ValueError("AI response did not contain valid JSON.")
+
+        briefing = json.loads(ai_text[start:end + 1])
+
+        required_fields = [
+            "story_summary",
+            "why_it_matters",
+            "background",
+            "key_terms"
+        ]
+
+        if not all(field in briefing for field in required_fields):
+            raise ValueError("AI response is missing required fields.")
+
+        if not all(
+            isinstance(briefing[field], str) and briefing[field].strip()
+            for field in required_fields[:3]
+        ):
+            raise ValueError("AI returned an invalid briefing field.")
+
+        if not isinstance(briefing["key_terms"], list):
+            raise ValueError("AI returned invalid key terms.")
+
+        story["story_summary"] = briefing["story_summary"].strip()
+        story["why_it_matters"] = briefing["why_it_matters"].strip()
+        story["background"] = briefing["background"].strip()
+        story["key_terms"] = [
+            str(term).strip()
+            for term in briefing["key_terms"]
+            if str(term).strip()
+        ]
+
+        story["briefing_status"] = "complete"
+        story["briefing_method"] = "cloudflare_workers_ai"
+
+        print("AI briefing generated successfully.")
+
+    except Exception as error:
+        print("AI briefing failed:", str(error))
+        print("Keeping original RSS information.")
+
+        story["briefing_status"] = "rss_fallback"
+        story["briefing_method"] = "rss_only"
+
 def main():
     with FEEDS_FILE.open("r", encoding="utf-8") as file:
         config = json.load(file)
@@ -317,6 +434,21 @@ def main():
         )
 
         categories[category] = categories[category][:limit]
+    # Generate an AI briefing for only the first selected story.
+    first_story = next(
+        (
+            story
+            for category_stories in categories.values()
+            for story in category_stories
+        ),
+        None
+    )
+
+    if first_story:
+        print("\nGenerating AI briefing for one test story...")
+        generate_briefing(first_story)
+    else:
+        print("No selected stories available for AI briefing.")
 
     # Mark selected stories as shown.
     for category_stories in categories.values():
