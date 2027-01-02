@@ -1,146 +1,209 @@
 {
-  "generated_at": "2027-01-02T14:24:43.955723+00:00",
-  "total_stories": 7,
-  "ai_briefings_completed": 7,
+  "generated_at": "2027-01-02T18:59:47.911016+00:00",
+  "total_stories": 10,
+  "ai_briefings_completed": 10,
   "rss_fallbacks": 0,
   "categories": {
     "indian_politics": [
       {
-        "id": "682c863cba78cc8d",
-        "title": "Three-year-old spotted deer dies after dog attack",
+        "id": "3c82820ee25a196b",
+        "title": "Roadshows will not fix the deteriorating law and order in Tamil Nadu: Nainar Nagendran",
         "description": "",
-        "url": "https://www.thehindu.com/news/national/tamil-nadu/three-year-old-spotted-deer-dies-after-dog-attack/article71884039.ece",
+        "url": "https://www.thehindu.com/news/national/tamil-nadu/roadshows-will-not-fix-the-deteriorating-law-and-order-in-tamil-nadu-nainar-nagendran/article71884186.ece",
         "source": "The Hindu - National",
         "category": "indian_politics",
-        "published_at": "2027-01-02T14:22:26Z",
-        "story_summary": "A three-year-old spotted deer was killed after being attacked by a dog in a forest near a village in the district on Tuesday.",
-        "why_it_matters": "The incident highlights the vulnerability of wildlife to human activities, including pet ownership.",
-        "background": "The incident occurred in a forest near a village in the district on Tuesday.",
-        "key_terms": [
-          {
-            "term": "wildlife",
-            "explanation": "Animals living in their natural habitats."
-          },
-          {
-            "term": "vulnerability",
-            "explanation": "The state of being exposed to harm or danger."
-          },
-          {
-            "term": "pet ownership",
-            "explanation": "The act of keeping animals as companions."
-          }
-        ],
-        "briefing_status": "complete",
-        "briefing_method": "cloudflare_workers_ai"
-      },
-      {
-        "id": "76417f84a6f45240",
-        "title": "Collect water charges as per consumption, says district in-charge secretary",
-        "description": "",
-        "url": "https://www.thehindu.com/news/national/karnataka/collect-water-charges-as-per-consumption-says-district-in-charge-secretary/article71883824.ece",
-        "source": "The Hindu - National",
-        "category": "indian_politics",
-        "published_at": "2027-01-02T14:21:10Z",
-        "story_summary": "The district in-charge secretary has directed the officials to collect water charges as per consumption. The secretary has asked the officials to ensure that the water supply is not disrupted. The officials have been directed to collect water charges from the consumers on the basis of their consumption. The secretary has also directed the officials to ensure that the water supply is not disrupted during the collection of water charges.",
-        "why_it_matters": "The directive could lead to changes in the way water charges are collected in the district. It could also impact the consumers who will have to pay for their water consumption. The impact of the directive cannot be determined.",
-        "background": "The Hindu - National",
-        "key_terms": [
-          {
-            "term": "water charges",
-            "explanation": "charges for water consumption"
-          },
-          {
-            "term": "consumption",
-            "explanation": "amount of water used"
-          }
-        ],
-        "briefing_status": "complete",
-        "briefing_method": "cloudflare_workers_ai"
-      },
-      {
-        "id": "2e1c7dc121ac62a0",
-        "title": "Mishap averted at SCCL’s RK-7 underground coal mine in Mancherial district",
-        "description": "",
-        "url": "https://www.thehindu.com/news/national/telangana/mishap-averted-at-sccls-rk-7-underground-coal-mine-in-mancherial-district/article71883692.ece",
-        "source": "The Hindu - National",
-        "category": "indian_politics",
-        "published_at": "2027-01-02T14:19:42Z",
-        "story_summary": "An accident was averted at the SCCL's RK-7 underground coal mine in Mancherial district after a sudden increase in methane gas levels was detected. The mine has been shut down temporarily to allow for safety measures to be put in place. The exact cause of the sudden increase in methane gas levels is not known. The SCCL has assured that all safety protocols are being followed.",
-        "why_it_matters": "The exact cause of the sudden increase in methane gas levels cannot be determined.",
+        "published_at": "2027-01-02T18:45:09Z",
+        "story_summary": "Tamil Nadu Law and Order Roadshows",
+        "why_it_matters": "The impact of the roadshows on the deteriorating law and order situation in Tamil Nadu cannot be determined.",
         "background": "The RSS information does not provide enough background.",
         "key_terms": [],
         "briefing_status": "complete",
         "briefing_method": "cloudflare_workers_ai"
       },
       {
-        "id": "eff8cd15e7c5c080",
-        "title": "CMP leader expresses dissatisfaction with UDF government in Keralam",
-        "description": "Says internal differences and public exchanges within the Congress were badly affecting the government’s image",
-        "url": "https://www.thehindu.com/news/national/kerala/cmp-leader-expresses-dissatisfaction-with-udf-government-in-keralam/article71883628.ece",
+        "id": "51b3e8724d1e2790",
+        "title": "Three youths held after New Year firecracker stunt on Hyderabad road goes viral",
+        "description": "Saifabad Police trace trio through Instagram video, seize two-wheeler used in the incident",
+        "url": "https://www.thehindu.com/news/national/telangana/three-youths-held-after-new-year-firecracker-stunt-on-hyderabad-road-goes-viral/article71884475.ece",
         "source": "The Hindu - National",
         "category": "indian_politics",
-        "published_at": "2027-01-02T14:18:08Z",
-        "story_summary": "The leader of the Communist Party of India (Marxist) expressed dissatisfaction with the United Democratic Front (UDF) government in Keralam. The leader stated that internal differences and public exchanges within the Congress were negatively impacting the government's image. The leader's comments were made in a public address.",
-        "why_it_matters": "It cannot be determined from the supplied information whether the leader's comments will have any impact on the government or the public.",
+        "published_at": "2027-01-02T18:36:17Z",
+        "story_summary": "Three youths were held by Saifabad Police after a video of them setting off firecrackers on a road in Hyderabad went viral on Instagram. The police traced the trio through the video and seized a two-wheeler used in the incident.",
+        "why_it_matters": "The significance of this incident cannot be determined from the supplied information.",
         "background": "The RSS information does not provide enough background.",
         "key_terms": [],
+        "briefing_status": "complete",
+        "briefing_method": "cloudflare_workers_ai"
+      },
+      {
+        "id": "093d37a8fb159821",
+        "title": "Gujarat Institute Stands By Cancer Diagnosis, Urges Family To Bring Boy Back",
+        "description": "The appeal follows a sharp dispute over the Class 9 student's treatment.",
+        "url": "https://www.ndtv.com/india-news/gujarat-institute-stands-by-cancer-diagnosis-urges-family-to-bring-boy-back-12543706#publisher=newsstand",
+        "source": "NDTV - India News",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T18:29:11Z",
+        "story_summary": "The Gujarat Institute stands by the cancer diagnosis of a 14-year-old boy and has urged his family to bring him back for treatment.",
+        "why_it_matters": "It cannot be determined why this story matters.",
+        "background": "The RSS information does not provide enough background.",
+        "key_terms": [],
+        "briefing_status": "complete",
+        "briefing_method": "cloudflare_workers_ai"
+      },
+      {
+        "id": "1cc847b387495568",
+        "title": "Pro-Kannada Activists Stop TVK MLA's Car In Bengaluru Over Party Flag",
+        "description": "Police personnel rushed to the spot and intervened to prevent the situation from escalating further.",
+        "url": "https://www.ndtv.com/india-news/pro-kannada-activists-stop-tvk-mla-p-mukundhans-car-in-bengaluru-over-party-flag-12543699#publisher=newsstand",
+        "source": "NDTV - India News",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T18:25:31Z",
+        "story_summary": "Pro-Kannada activists stopped a car belonging to TVK MLA in Bengaluru. The incident occurred over a party flag. Police personnel intervened to prevent escalation.",
+        "why_it_matters": "The impact of this incident cannot be determined from the provided information.",
+        "background": "The RSS information does not provide enough background.",
+        "key_terms": [
+          {
+            "term": "Pro-Kannada",
+            "explanation": "Refers to people who support the Kannada language and culture."
+          },
+          {
+            "term": "TVK MLA",
+            "explanation": "TVK MLA refers to a Member of the Legislative Assembly from the TVK party."
+          }
+        ],
         "briefing_status": "complete",
         "briefing_method": "cloudflare_workers_ai"
       }
     ],
-    "business_economy": [],
-    "world": [
+    "business_economy": [
       {
-        "id": "99a490bf9b9d7edd",
-        "title": "Myanmar rings in new year with Rain, the biggest K-pop act to perform since the coup",
-        "description": "The performance has stirred controversy because Myanmar's government has been largely shunned for years.",
-        "url": "https://www.bbc.co.uk/news/articles/ck9ddqyqg8gwo?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2027-01-02T02:33:52Z",
-        "story_summary": "South Korean K-pop group Rain will perform in Myanmar on New Year's Eve. This is the first time a major K-pop act has performed in the country since the military coup. Rain is a popular artist with a large following in Asia. The performance has sparked controversy due to Myanmar's government being largely shunned for years.",
-        "why_it_matters": "The significance of this performance cannot be determined from the provided information.",
+        "id": "9bd8a998c8c8c897",
+        "title": "Global developments impact company amid integrated supply chains: Tata Steel MD",
+        "description": "Tata Steel chief T V Narendran said global events had increased input and transportation costs across the company's operations. He linked Russia-Ukraine and West Asia crises and China's coal mine accident to higher gas, limestone, coal and shipping costs. In India, oil prices and propane shortages once forced a finishing line closure, while Chinese steel exports affected customers.",
+        "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/steel/global-developments-impact-company-amid-integrated-supply-chains-tata-steel-md/articleshow/137246944.cms",
+        "source": "Economic Times - Business",
+        "category": "business_economy",
+        "published_at": "2027-01-02T11:19:33Z",
+        "story_summary": "Tata Steel chief T V Narendran discussed the global events impacting the company's operations.",
+        "why_it_matters": "The impact of global events on Tata Steel's operations cannot be determined from the supplied information.",
         "background": "The RSS information does not provide enough background.",
         "key_terms": [],
         "briefing_status": "complete",
         "briefing_method": "cloudflare_workers_ai"
       },
       {
-        "id": "475c8d830b044a29",
-        "title": "Trump lashes out with madness and fire in Iran as his power grows weaker at home",
-        "description": "Days after the missile strike on Cuba – and days before the Democratic-controlled Congress starts – the president renewed his war on Iran with an incoherent rant US and Israel attack Iran – latest updates They used to call it the madman theory of diplomacy: deliberately projecting irrationality to wrong-foot an opponent. But bombing two countries in a week may just be madness. Donald Trump declared on Friday that he was renewing his war on Iran in an incoherent rant on his Truth Social platform that consisted of 572 words – 56 of which were entirely in capital letters – and three exclamation marks. Continue reading...",
-        "url": "https://www.theguardian.com/us-news/2027/jan/01/trump-israel-iran-strikes-analysis",
-        "source": "The Guardian - World",
-        "category": "world",
-        "published_at": "2027-01-02T02:24:40Z",
-        "story_summary": "President Trump has made an incoherent statement about renewing his war on Iran.",
-        "why_it_matters": "It is unclear what the significance of this statement is.",
+        "id": "d3d70fb5657391d4",
+        "title": "Indonesian President Prabowo to visit Mukesh Ambani’s Jamnagar refinery for fuel talks",
+        "description": "Indonesian President Prabowo Subianto is expected to visit Reliance Industries’ Jamnagar refinery during a January trip to India. The visit may include talks on importing refined petroleum products, as Indonesia seeks to diversify fuel suppliers and secure supplies. Indonesia imports large quantities of fuel because domestic oil production has not kept pace with rising demand.",
+        "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/reliance-industries-indonesian-president-prabowo-to-visit-mukesh-ambanis-jamnagar-refinery-for-fuel-talks/articleshow/137242732.cms",
+        "source": "Economic Times - Business",
+        "category": "business_economy",
+        "published_at": "2027-01-02T08:23:14Z",
+        "story_summary": "Indonesian President Prabowo Subianto will visit Reliance Industries' Jamnagar refinery in India. The visit may involve talks on importing refined petroleum products. Indonesia seeks to diversify fuel suppliers and secure supplies. Indonesia imports large quantities of fuel due to a gap between domestic oil production and demand.",
+        "why_it_matters": "The potential deal could impact Indonesia's fuel market and supply security. The outcome of the talks cannot be determined from the provided information.",
         "background": "The RSS information does not provide enough background.",
-        "key_terms": [],
-        "briefing_status": "complete",
-        "briefing_method": "cloudflare_workers_ai"
-      },
-      {
-        "id": "5ad116db467e159d",
-        "title": "'Elbows up': How Carney's Canada is pushing back against Trump",
-        "description": "Can Canada resist the pressure from its next-door neighbour, asks Lyse Doucet.",
-        "url": "https://www.bbc.co.uk/news/articles/crq8ljw2wx9xo?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2027-01-02T01:47:25Z",
-        "story_summary": "The Canadian government is pushing back against US President Donald Trump's policies, particularly on trade and climate change. Canadian Prime Minister Justin Trudeau has been vocal in his opposition to Trump's actions. The US-Canada relationship is strained, with both sides imposing tariffs on each other's goods. Canada is also taking a stand on climate change, with the country aiming to become carbon neutral by 2050. The relationship between the two countries is complex and multifaceted, with both sides having different priorities and values.",
-        "why_it_matters": "The strained relationship between the US and Canada has significant implications for trade and economic stability in North America. It is unclear what the long-term impact of this tension will be, but it is clear that both countries will be affected.",
-        "background": "The US-Canada relationship has been strained for several years, with both countries imposing tariffs on each other's goods. Canada has been a vocal critic of Trump's policies, particularly on trade and climate change.",
         "key_terms": [
           {
-            "term": "tariffs",
-            "explanation": "a tax on imported or exported goods"
+            "term": "Jamnagar refinery",
+            "explanation": "A refinery in India owned by Reliance Industries."
           },
           {
-            "term": "carbon neutral",
-            "explanation": "producing no net greenhouse gas emissions"
+            "term": "Prabowo Subianto",
+            "explanation": "The President of Indonesia."
+          },
+          {
+            "term": "Refined petroleum products",
+            "explanation": "Fuel products derived from crude oil after refining."
           }
         ],
+        "briefing_status": "complete",
+        "briefing_method": "cloudflare_workers_ai"
+      },
+      {
+        "id": "669fe3dc8716654e",
+        "title": "After India-EU FTA signing, focus shifts to investment pact and rules for investors",
+        "description": "Attention is shifting to a separate investment protection pact and the domestic rules foreign investors face in India, including in the tobacco sector.",
+        "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/after-india-eu-fta-signing-focus-shifts-to-investment-pact-and-rules-for-investors/articleshow/137242024.cms",
+        "source": "Economic Times - Economy",
+        "category": "business_economy",
+        "published_at": "2027-01-02T07:13:42Z",
+        "story_summary": "India and the European Union have signed a free trade agreement. The focus has now shifted to a separate investment protection pact and the rules for foreign investors in India. The rules include those in the tobacco sector. The agreement was signed recently.",
+        "why_it_matters": "The investment protection pact and the rules for foreign investors in India are significant because they can impact the flow of investment and the ease of doing business. It cannot be determined what the full implications will be.",
+        "background": "The agreement was signed recently. The investment protection pact and the rules for foreign investors in India are part of the agreement.",
+        "key_terms": [
+          {
+            "term": "Free Trade Agreement",
+            "explanation": "An agreement between two or more countries to reduce or eliminate trade barriers."
+          },
+          {
+            "term": "Investment Protection Pact",
+            "explanation": "An agreement between two or more countries to protect investments made by investors from the other country."
+          },
+          {
+            "term": "Tobacco sector",
+            "explanation": "An industry that produces and sells tobacco products."
+          }
+        ],
+        "briefing_status": "complete",
+        "briefing_method": "cloudflare_workers_ai"
+      }
+    ],
+    "world": [
+      {
+        "id": "bbc2e9c6ad9c099d",
+        "title": "Trump says Iran’s supreme leader Mojtaba Khamenei killed in airstrikes",
+        "description": "US president claims ayatollah died ‘along with numerous of his highest ranking Generals’ after renewed campaign Iran’s supreme leader, Ayatollah Mojtaba Khamenei, was killed on the first day of the most wide-ranging and intense campaign of airstrikes in the 10-month-old war, Donald Trump said on Saturday, Khamenei died “along with numerous of his highest ranking Generals”, Trump said in a post on social media, describing the assassination as “a colossal Military Victory, and a WIN for the World. It is, by far, the Biggest, and Most Important, Moment of the War.” Continue reading...",
+        "url": "https://www.theguardian.com/world/2027/jan/02/trump-says-irans-supreme-leader-mojtaba-khamenei-killed-in-airstrikes",
+        "source": "The Guardian - World",
+        "category": "world",
+        "published_at": "2027-01-02T18:52:06Z",
+        "story_summary": "US President Donald Trump claims Iran's Supreme Leader Ayatollah Mojtaba Khamenei was killed in airstrikes.",
+        "why_it_matters": "The claim's significance cannot be determined from the provided information.",
+        "background": "The RSS information does not provide enough background.",
+        "key_terms": [],
+        "briefing_status": "complete",
+        "briefing_method": "cloudflare_workers_ai"
+      },
+      {
+        "id": "1892d19e19364faf",
+        "title": "Trump says Iran’s supreme leader is dead and that US military action will continue – live",
+        "description": "US president says Mojtaba Khamenei and ‘numerous of his high-ranking generals’ were killed as he adds US is ‘not leaving’ Iran Full report: US-Israeli airstrikes provoke retaliation by Iran Analysis: Trump lashes out with madness and fire What we know so far about the latest strikes Incoming US Senate majority leader Chuck Schumer has posted on social media saying he has spoken to US secretary of state Marco Rubio tonight, saying that he told Rubio that the military campaign in Iran “must end immediately”. “Trump has spent ten months digging America deeper into this disastrous war. The new Senate Democratic majority will use every constitutional tool at our disposal to rein him in.” Continue reading...",
+        "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
+        "source": "The Guardian - World",
+        "category": "world",
+        "published_at": "2027-01-02T18:46:17Z",
+        "story_summary": "US President Trump announced that Iran's Supreme Leader Khamenei is dead and US military action will continue. Trump also mentioned that Mojtaba Khamenei and numerous high-ranking generals were killed. US Senate Democratic leader Schumer called for the military campaign in Iran to end immediately.",
+        "why_it_matters": "The US Senate Democratic leader has called for the end of the military campaign in Iran, which could have significant implications for the conflict.",
+        "background": "The RSS information does not provide enough background.",
+        "key_terms": [
+          {
+            "term": "US military action",
+            "explanation": "Military operations carried out by the United States"
+          },
+          {
+            "term": "Iran conflict",
+            "explanation": "Ongoing conflict between the United States and Iran"
+          },
+          {
+            "term": "US Senate",
+            "explanation": "Upper house of the US Congress"
+          }
+        ],
+        "briefing_status": "complete",
+        "briefing_method": "cloudflare_workers_ai"
+      },
+      {
+        "id": "8a24cac6da2205a0",
+        "title": "Jeremy Bowen: Successful wars have clear strategic objectives - this one hasn't",
+        "description": "The United States and Israel have reignited their war against Iran. But what is the objective of this conflict?",
+        "url": "https://www.bbc.co.uk/news/articles/c5399x2vlkvwo?at_medium=RSS&at_campaign=rss",
+        "source": "BBC - World News",
+        "category": "world",
+        "published_at": "2027-01-02T17:56:26Z",
+        "story_summary": "BBC journalist Jeremy Bowen says that successful wars have clear strategic objectives, but the current conflict with Iran does not have clear objectives.",
+        "why_it_matters": "The significance of this statement cannot be determined from the provided information.",
+        "background": "The RSS information does not provide enough background.",
+        "key_terms": [],
         "briefing_status": "complete",
         "briefing_method": "cloudflare_workers_ai"
       }
