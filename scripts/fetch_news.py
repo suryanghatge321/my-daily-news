@@ -321,8 +321,17 @@ SOURCE:
         if not isinstance(briefing, dict):
             raise ValueError("AI response is not a JSON object.")
 
-        if not all(field in briefing for field in required_fields):
-            raise ValueError("AI response is missing required fields.")
+        missing_fields = [
+            field for field in required_fields
+            if field not in briefing
+        ]
+
+        if missing_fields:
+            print("AI returned fields:", list(briefing.keys()))
+            print("Missing fields:", missing_fields)
+            raise ValueError(
+                f"AI response is missing required fields: {missing_fields}"
+            )
 
         # Validate the three main text fields.
         for field in required_fields[:3]:
