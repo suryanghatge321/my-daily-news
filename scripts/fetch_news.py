@@ -383,7 +383,7 @@ SOURCE:
 
         return True
 
-        except Exception as error:
+    except Exception as error:
             print(f"AI briefing failed for: {story['title']}")
             print("Reason:", str(error))
 
