@@ -383,15 +383,20 @@ SOURCE:
 
         return True
 
-    except Exception as error:
-        print(f"AI briefing failed for: {story['title']}")
-        print("Reason:", str(error))
-        print("Keeping original RSS information.")
+        except Exception as error:
+            print(f"AI briefing failed for: {story['title']}")
+            print("Reason:", str(error))
 
-        story["briefing_status"] = "rss_fallback"
-        story["briefing_method"] = "rss_only"
+            if "ai_text" in locals() and ai_text:
+                print("DEBUG: Raw AI response:")
+                print(repr(ai_text[:4000]))
 
-        return False
+            print("Keeping original RSS information.")
+
+            story["briefing_status"] = "rss_fallback"
+            story["briefing_method"] = "rss_only"
+
+            return False
 
 
 def main():
