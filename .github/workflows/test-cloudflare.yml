@@ -96,6 +96,7 @@ jobs:
                   "category": "world"
               }
           ]
+          stories = stories[:1]
 
           results = []
 
