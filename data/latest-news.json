@@ -1,8 +1,35 @@
 {
-  "generated_at": "2027-01-02T06:08:42.057010+00:00",
-  "total_stories": 60,
+  "generated_at": "2027-01-02T06:26:41.187158+00:00",
+  "total_stories": 10,
   "categories": {
     "indian_politics": [
+      {
+        "id": "2dd34771cd3d3f54",
+        "title": "Telangana IAS transfers Jan 2027 | Major reshuffle; RV Karnan is new MD of Hyderabad Water Board",
+        "description": "Chevvuru Hari Kiran, Commissioner, Prohibition and Excise was transferred and posted as GHMC Commissioner",
+        "url": "https://www.thehindu.com/news/national/telangana/telangana-ias-transfers-jan-2027-major-reshuffle-rv-karnan-is-new-md-of-hyderabad-water-board/article71882750.ece",
+        "source": "The Hindu - National",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T06:14:30Z"
+      },
+      {
+        "id": "a866e763d323fb82",
+        "title": "Kashmir Avalanche: Death toll 72, 10 missing as rescue operations continue",
+        "description": "The death toll from a series of avalanches across Jammu and Kashmir and Ladakh has risen to 72, with 10 people still missing. Rescue teams are battling heavy snow and difficult terrain to reach isolated villages in Bandipora’s Gurez Valley. Chief Minister Omar Abdullah said communication failures had prevented authorities from learning about an avalanche in Gund Gul Sheikh village for nearly three days. The Army, Indian Air Force and other agencies have intensified rescue operations, evacuating 120 civilians from affected areas. Meanwhile, an inquiry has been ordered into the rejection of an earlier avalanche-mitigation proposal.",
+        "url": "https://www.thehindu.com/videos/kashmir-avalanche-death-toll-72-10-missing-as-rescue-operations-continue/article71882744.ece",
+        "source": "The Hindu - National",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T06:05:04Z"
+      },
+      {
+        "id": "0dbf751cbdffda38",
+        "title": "Arunachal Pradesh: ED attaches nearly ₹37-crore assets in fisheries department fund scam",
+        "description": "The attachment has been made by the ED’s Itanagar sub-zonal office under the Prevention of Money Laundering Act (PMLA), 2002",
+        "url": "https://www.thehindu.com/news/national/arunachal-pradesh/arunachal-pradesh-ed-attaches-nearly-37-crore-assets-in-fisheries-department-fund-scam/article71882727.ece",
+        "source": "The Hindu - National",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T06:04:07Z"
+      },
       {
         "id": "65ad2ca847fcf588",
         "title": "IndiGo, Air India Cancel Flights To Middle East As US-Iran War Resumes",
@@ -11,541 +38,64 @@
         "source": "NDTV - India News",
         "category": "indian_politics",
         "published_at": "2027-01-02T05:49:33Z"
-      },
-      {
-        "id": "c216cd13abbc1e4c",
-        "title": "JKBOSE Class 12th Result 2026 Out: Check Winter Zone Marksheet Download Link, 84% Qualify",
-        "description": "The overall pass percentage of Class 12th result stands at 84%.",
-        "url": "https://www.ndtv.com/education/jkbose-class-12th-result-2026-out-check-winter-zone-marksheet-download-link-84-qualify-12540855#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-02T05:29:53Z"
-      },
-      {
-        "id": "f976ab094abacc41",
-        "title": "One Tech Glitch Could Hit Multiple Banks: Is India's Banking System Prepared?",
-        "description": "The issue has come into focus following recent cyber incidents.",
-        "url": "https://www.ndtv.com/india-news/one-tech-glitch-could-hit-multiple-banks-is-indias-banking-system-prepared-12540777#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-02T05:00:59Z"
-      },
-      {
-        "id": "7290a003cfff770d",
-        "title": "Meghalaya Coal Mine Blast Rescue Ops Called Off After Over A Week",
-        "description": "Even as the rescue operation has ended, the police investigation into the blast continues.",
-        "url": "https://www.ndtv.com/india-news/meghalaya-coal-mine-blast-rescue-ops-called-off-after-over-a-week-12540772#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-02T04:57:16Z"
-      },
-      {
-        "id": "2cd296ada8ab1039",
-        "title": "\"Illegal War\": Democrats Drop Impeachment Bomb As Trump Resumes Iran Strikes",
-        "description": "Democrats has slammed Trump for resuming Iran war",
-        "url": "https://www.ndtv.com/india-news/us-iran-war-update-donald-trump-us-congress-illegal-war-democrats-drop-impeachment-bomb-as-trump-resumes-iran-strikes-12540620#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-02T04:51:40Z"
-      },
-      {
-        "id": "0e2d0126ae4a855e",
-        "title": "Jammu & Kashmir Avalanche Updates: Death Count In Gurez Tragedy Rises To 72",
-        "description": "Jammu & Kashmir Avalanche Updates",
-        "url": "https://www.ndtv.com/india-news/jammu-kashmir-avalanche-live-updates-gurez-bandipora-gund-gul-sheikh-village-loc-heavy-snowfall-rescue-operations-for-people-buried-under-snow-weather-12534076#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-02T03:16:19Z"
-      },
-      {
-        "id": "a8bd853397bb52aa",
-        "title": "SWAYAM July 2026 Semester Exam Admit Card Released: Check Direct Link To Download",
-        "description": "The exam will be conducted on January 7, 8 and 9, 2027.",
-        "url": "https://www.ndtv.com/education/swayam-july-2026-semester-exam-admit-card-released-check-direct-link-to-download-12540484#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-02T03:00:43Z"
-      },
-      {
-        "id": "1b3cfd3c08aae6dc",
-        "title": "JKBOSE Class 12th Result 2026 (OUT) LIVE: Winter Zone Scorecard Declared, 84% Pass",
-        "description": "The JKBOSE Class 12 Winter Zone theory exam was conducted from October 21 to November 21, 2026.",
-        "url": "https://www.ndtv.com/education/jkbose-class-12th-result-2026-live-winter-zone-scorecard-download-link-toppers-passing-marks-12540321#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-02T01:25:46Z"
-      },
-      {
-        "id": "c4c2b5d746808f7f",
-        "title": "More Snowfall Expected, Avalanche Threat In Himalayas Is Far From Over",
-        "description": "The snowfall expected may not be as intense as what the region witnessed during Christmas.",
-        "url": "https://www.ndtv.com/india-news/as-more-snowfall-expected-why-avalanche-threat-in-himalayas-is-far-from-over-12539239#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-02T00:28:06Z"
-      },
-      {
-        "id": "d25a41da211f364f",
-        "title": "40-Year-Old Man Killed During New Year Celebrations In UP: Cops",
-        "description": "Accused allegedly attacked two men with sticks and iron rods.",
-        "url": "https://www.ndtv.com/india-news/40-year-old-man-killed-during-new-year-celebrations-in-ups-bareilly-cops-12539940#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T19:32:47Z"
-      },
-      {
-        "id": "7afe9f0a27b441f9",
-        "title": "Bharatiya Kisan Union Leader Shot Dead In UP: Cops",
-        "description": "Manoj Teotia died on the spot, police said.",
-        "url": "https://www.ndtv.com/india-news/bharatiya-kisan-union-mandhar-leader-shot-dead-in-ups-hapur-12539892#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T19:08:29Z"
-      },
-      {
-        "id": "19ce4ca56a092bf7",
-        "title": "'Ayodhya Consecration Day' Marked On Kerala Calendar, Probe Ordered After Row",
-        "description": "Chief Minister VD Satheesan ordering a detailed inquiry.",
-        "url": "https://www.ndtv.com/india-news/ayodhya-consecration-day-marked-on-kerala-calendar-probe-ordered-after-row-12539898#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T18:32:32Z"
-      },
-      {
-        "id": "02809b19acb2ca37",
-        "title": "Army Rescues 120 In Avalanche-Hit Gurez, Mobile Services Restored In Niru",
-        "description": "Evacuation from Niru and Baraub is still continuing as part of the sustained rescue effort.",
-        "url": "https://www.ndtv.com/india-news/army-rescues-120-in-avalanche-hit-gurez-mobile-services-restored-in-niru-12539896#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T18:32:08Z"
-      },
-      {
-        "id": "bd1a180743ff81f6",
-        "title": "'Let Sukhbir Badal Contest': Raja Warring's Gidderbaha Gambit In Punjab Polls",
-        "description": "Amarinder Singh Raja Warring is an MP at present.",
-        "url": "https://www.ndtv.com/india-news/ready-to-take-on-sukhbir-badal-raja-warrings-gidderbaha-challenge-in-punjab-polls-12539893#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T18:31:56Z"
-      },
-      {
-        "id": "4dc5764dc7c8f98e",
-        "title": "'We Were Having Morning Tea When It Struck': Gurez Avalanche Survivor To NDTV",
-        "description": "Nazir Ahmed Lone spoke to NDTV at a hospital in the district headquarters town, Bandipora.",
-        "url": "https://www.ndtv.com/india-news/gurez-avalanche-survivor-to-ndtv-describes-two-days-when-no-help-arrived-12539602#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T18:24:52Z"
-      },
-      {
-        "id": "a21e902c97f1de87",
-        "title": "Armed Men Enter Home, Assault African Students Celebrating New Year In Punjab",
-        "description": "The PG owner noted that the incident happened at around 1 am on January 1.",
-        "url": "https://www.ndtv.com/india-news/armed-men-enter-home-assault-african-students-celebrating-new-year-in-punjab-12539875#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T18:20:18Z"
-      },
-      {
-        "id": "5c5e2053cde6bf74",
-        "title": "Self-Styled Godman Asaram's Wife Dies In Vadodara",
-        "description": "File image of Asaram, who is currently lodged in Jodhpur jail.",
-        "url": "https://www.ndtv.com/india-news/self-styled-godman-asarams-wife-dies-in-vadodara-12539870#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T18:17:47Z"
-      },
-      {
-        "id": "5543b6211454c544",
-        "title": "Girl Found \"Wandering\" In Tamil Nadu's Theni. Police Rescue Reveals Rape Horror",
-        "description": "Police have identified two persons in connection with the case and are questioning them.",
-        "url": "https://www.ndtv.com/india-news/minor-girl-allegedly-gang-raped-in-tamil-nadus-thanjavur-12539847#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T18:10:08Z"
-      },
-      {
-        "id": "554848426e8022a9",
-        "title": "7 Sabarimala Devotees Burnt Alive As Truck Rams 2 Cars On Andhra Highway",
-        "description": "At least eight people have died in a horrific accident on Bengaluru-Hyderabad highway.",
-        "url": "https://www.ndtv.com/india-news/8-burnt-alive-as-cars-ram-into-truck-on-highway-in-andhra-blow-up-in-flames-hyderabad-bengaluru-telangana-karimnagar-12539280#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T17:38:22Z"
-      },
-      {
-        "id": "c247d5a1f04a1d6b",
-        "title": "Police Seek Civil Hospital Opinion on 14-Year-Old's 'Wrong' Cancer Diagnosis",
-        "description": "The boy's family claimed that he was given chemo treatment by hospital.",
-        "url": "https://www.ndtv.com/india-news/police-seek-civil-hospital-opinion-on-14-year-olds-wrong-cancer-diagnosis-12539731#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T17:12:02Z"
       }
     ],
     "business_economy": [
       {
-        "id": "6814a96d0d0d4d30",
-        "title": "Commerce dept, textile ministry understood to be working on new RoDTEP framework for exporters: Sources",
-        "description": "India's commerce and textiles ministries are preparing RoDTEP rates, procedures and e-scrip trading for exporters. RoDTEP and RoSCTL expired on December 31, 2026, and exporters have urged a five-year extension. RoDTEP refunds taxes unrecovered through GST, drawback or other channels, rather than acting as incentives. MSMEs were 97 per cent of exporters, receiving 65 per cent of remission in 2025-26.",
-        "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/commerce-dept-textile-ministry-understood-to-be-working-on-new-rodtep-framework-for-exporters-sources/articleshow/137228357.cms",
-        "source": "Economic Times - Economy",
+        "id": "ea6ddb2004eb4cef",
+        "title": "Three wagons of coal-laden goods train derail near Raipur, no casualties",
+        "description": "The derailment occurred around 6 am on the bypass line near Sarona railway station as the train headed towards Durg from Raipur, a railway public relations officer said, adding that train movement on the main Howrah-Mumbai railway route remained unaffected.",
+        "url": "https://economictimes.indiatimes.com/industry/transportation/railways/three-wagons-of-coal-laden-goods-train-derail-near-raipur-no-casualties/articleshow/137240337.cms",
+        "source": "Economic Times - Business",
         "category": "business_economy",
-        "published_at": "2027-01-01T15:33:53Z"
+        "published_at": "2027-01-02T05:44:50Z"
       },
       {
-        "id": "d26d5bbe8dd0a65c",
-        "title": "Pomegranate cultivation transforms western Rajasthan: The rise of red pearls in the Luni Basin",
-        "description": "The journey of commercial pomegranate cultivation in this region began around 2010, when approximately 20 farmers initiated cultivation over nearly 25 hectares, with the first harvests reported in 2013.",
-        "url": "https://economictimes.indiatimes.com/news/economy/agriculture/pomegranate-cultivation-transforms-western-rajasthan-the-rise-of-red-pearls-in-the-luni-basin/articleshow/137218530.cms",
-        "source": "Economic Times - Economy",
+        "id": "0532294a2150e3fc",
+        "title": "TotalEnergies inks pact to invest Rs 1,550 cr more in Adani Green Energy JV",
+        "description": "TotalEnergies has agreed to invest Rs 1,550 crore in a 50:50 joint venture with Adani Green Energy, which will contribute 1,250 MWac of operating and under-development assets. TotalEnergies will fund half the equity value of construction-stage projects upon commercial operation. Subject to approvals and due diligence, annual contributions of 1,350–1,500 MW are planned through 2031, alongside about seven GWac of additional renewable projects. Each owns half its existing venture.",
+        "url": "https://economictimes.indiatimes.com/industry/renewables/totalenergies-inks-pact-to-invest-rs-1550-cr-more-in-adani-green-energy-jv/articleshow/137232744.cms",
+        "source": "Economic Times - Business",
         "category": "business_economy",
-        "published_at": "2027-01-01T07:27:00Z"
+        "published_at": "2027-01-01T18:45:11Z"
       },
       {
-        "id": "0690f32db7e02fa7",
-        "title": "India's growth seen moderating to 7% in 2027, inflation may ease to 4.5-5% by December: HSBC MF",
-        "description": "India's growth is expected to moderate to around seven per cent in 2027 as external pressures soften. Inflation may stay near six per cent initially, then ease to 4.5–5 per cent by December 2027. HSBC expects the Reserve Bank to pause at 6.25 per cent, though another increase remains possible. Fiscal consolidation is expected to continue, while implementation of the Eighth Pay Commission could add pressure.",
-        "url": "https://economictimes.indiatimes.com/news/economy/finance/india-gdp-growth-may-moderate-to-7-in-2027-as-inflation-eases-to-455-by-december-hsbc-mutual-fund/articleshow/137215655.cms",
-        "source": "Economic Times - Economy",
+        "id": "459beb437d067687",
+        "title": "BYD's global sales growth hits six-year low as competition squeezes EV giant",
+        "description": "BYD sold 4.6 million vehicles in 2026, its weakest global sales growth in six years. December sales rose 15.1%, but the annual total barely changed and remained below 2025's 7.7% growth. Exports grew 76.5%, down from 150.7% in 2025, as BYD sought overseas growth against home competition. Chinese automakers faced trade barriers, including a US law excluding their cars until at least 2042.",
+        "url": "https://economictimes.indiatimes.com/industry/renewables/byds-global-sales-growth-hits-six-year-low-as-competition-squeezes-ev-giant/articleshow/137232172.cms",
+        "source": "Economic Times - Business",
         "category": "business_economy",
-        "published_at": "2027-01-01T04:32:19Z"
-      },
-      {
-        "id": "b80cc392f664ae02",
-        "title": "India revises customs duties on multiple imports from Australia and Norway",
-        "description": "India has revised customs duties on several goods imported from Australia and Norway under their respective trade agreements with India, with the changes taking effect from January 1.",
-        "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/india-revises-customs-duties-on-multiple-imports-from-australia-and-norway/articleshow/137194116.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-31T08:50:52Z"
-      },
-      {
-        "id": "3585c80b9235b4fc",
-        "title": "What did India actually build in 2026? 10 big infra stories of the year",
-        "description": "",
-        "url": "https://economictimes.indiatimes.com/news/economy/infrastructure/what-did-india-actually-build-in-2026-10-big-infra-stories-of-the-year/videoshow/137192652.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-31T07:48:00Z"
-      },
-      {
-        "id": "9970071abbedacfc",
-        "title": "US to impose 15% tariff on imports of refined copper from January 1, 2027",
-        "description": "US President Donald Trump has imposed a 15% tariff on refined copper imports from January 1, 2027, which will rise to 30% a year later. The move aims to boost domestic copper production and address national security concerns over import dependence.",
-        "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/us-to-impose-15-tariff-on-imports-of-refined-copper-from-january-1-2027/articleshow/137186571.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-31T02:57:52Z"
-      },
-      {
-        "id": "a3d984e862528b90",
-        "title": "India tests homegrown AI for translation of Parliament proceedings",
-        "description": "Government departments can deploy indigenous artificial intelligence (AI) models developed under the IndiaAI Mission for drafting, summarising and translating official documents within secure government networks, the Ministry of Electronics and Information Technology (MeitY) informed the Lok Sabha on Wednesday.",
-        "url": "https://economictimes.indiatimes.com/news/economy/policy/govt-bars-sensitive-data-uploads-to-unapproved-ai-platforms-permits-indigenous-models-on-secure-networks-meity/articleshow/137165988.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-30T09:52:46Z"
-      },
-      {
-        "id": "b62163dcd9f8b428",
-        "title": "Contingency plans prepared for 263 districts across 15 states for El Nino-related drought risk, says Agriculture Minister",
-        "description": "Ministry prepared potential plans for 263 districts in 15 states facing El Nino-related drought risks. Chouhan said states received the plans and discussed alternative crops and suitable seeds with officials. Teams visited drought-hit Maharashtra and Karnataka, assessed conditions, and submitted recommendations after local field reviews.",
-        "url": "https://economictimes.indiatimes.com/news/economy/agriculture/contingency-plans-prepared-for-263-districts-across-15-states-for-el-nino-related-drought-risk-says-agriculture-minister/articleshow/137164667.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-30T09:01:15Z"
-      },
-      {
-        "id": "b5bcced6f542b0b3",
-        "title": "FTA is not a trophy to be displayed; it's an instrument to be exploited: CRF",
-        "description": "India’s FTA strategy will succeed through business use of market access, not agreements signed alone. CRF says authorities should monitor utilisation and help MSMEs meet origin, certification and compliance requirements. Agreements offer access for textiles, leather, chemicals, pharmaceuticals and engineering, while exporters face compliance demands.",
-        "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/fta-is-not-a-trophy-to-be-displayed-its-an-instrument-to-be-exploited-crf/articleshow/137163885.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-30T08:31:06Z"
-      },
-      {
-        "id": "c16009991e7fea1e",
-        "title": "Three trade deals: What they mean on India's factory floors",
-        "description": "After years of uncertainty, a flurry of trade agreements promises Indian exporters something almost as valuable as lower tariffs: the confidence to plan for tomorrow.",
-        "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/three-trade-deals-what-they-mean-on-indias-factory-floors/freeform/137162978/",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-30T08:15:03Z"
-      },
-      {
-        "id": "53ce7a190168afe6",
-        "title": "India's growth to remain resilient in 2027, capex and exports to drive momentum, say economists",
-        "description": "Growth is expected to moderate to around 7 per cent in FY28, with capital expenditure and exports likely to emerge as key growth drivers as the benefits of tax reforms and other domestic tailwinds fade.",
-        "url": "https://economictimes.indiatimes.com/news/economy/indicators/indias-growth-to-remain-resilient-in-2027-capex-and-exports-to-drive-momentum-say-economists/articleshow/137145394.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-29T15:47:13Z"
-      },
-      {
-        "id": "52dd977c6a2e67c2",
-        "title": "Govt extends sugar stock limits for bulk consumers till March 31, 2027",
-        "description": "The central government will extend sugar stockholding limits for bulk consumers from January 1 through March 31, 2027. It continues restrictions on buyers in several sectors for another three months. Affected businesses include aerated drinks manufacturers, confectionery companies and food processing units operating across the country. These buyers will be required to keep sugar inventories within fifteen days of their consumption.",
-        "url": "https://economictimes.indiatimes.com/news/economy/agriculture/govt-extends-sugar-stock-limits-for-bulk-consumers-till-march-31-2027/articleshow/137140555.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-29T12:37:36Z"
-      },
-      {
-        "id": "12aafd4d18b72624",
-        "title": "Online platforms to face obligations based on social impact, not follower count: Vaishnaw",
-        "description": "The government is proposing to link regulatory obligations on online platforms to their impact on society rather than apply uniform numerical thresholds such as follower counts, Union Minister for Electronics and Information Technology Ashwini Vaishnaw said.",
-        "url": "https://economictimes.indiatimes.com/news/economy/policy/online-platforms-to-face-obligations-based-on-social-impact-not-follower-count-vaishnaw/articleshow/137136252.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-29T10:18:22Z"
-      },
-      {
-        "id": "7abf7a3305767bc8",
-        "title": "Basmati export revenue seen rising 18-20% despite West Asia disruptions",
-        "description": "India’s basmati export revenues are projected to rise 18–20% this fiscal despite West Asia disruptions. Volumes should remain near 6.5 million tonnes, leaving higher realisations as the primary revenue driver. Higher freight and insurance costs, alongside importer premiums, are expected to support realisations and margins. Rerouting shipments preserved supplies, while delays are raising exporters’ working-capital needs across key overseas markets.",
-        "url": "https://economictimes.indiatimes.com/news/economy/agriculture/india-basmati-rice-export-revenue-seen-rising-18-20-despite-west-asia-disruptions/articleshow/137134866.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-29T09:32:07Z"
-      },
-      {
-        "id": "c02c00fd8824ed5a",
-        "title": "Policies put electronics sector in top gear in 2026, exports to cross $60 bn by FY27-end",
-        "description": "India's electronics exports reached 45.59 billion dollars during April-November 2026, supporting expectations of exceeding 60 billion this fiscal year. Government increased component incentives and approved semiconductor programmes, while states introduced policies and manufacturing projects began production.",
-        "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/policies-put-electronics-sector-in-top-gear-in-2026-exports-to-cross-60-bn-by-fy27-end/articleshow/137131652.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-29T07:32:22Z"
-      },
-      {
-        "id": "c4d07079aead29da",
-        "title": "India's sugar mills find a sweeter deal overseas as crop outlook sours",
-        "description": "Buyers in India have booked 700,000 to 800,000 tonnes of raw sugar under a quota without import duties. About 400,000 tonnes have arrived, and imports may reach 3 million tonnes during the 2026-27 season. New Delhi extended the quota through July as prices fell and Brazil’s harvest accelerated in November. India’s sugar output is projected at 26.5 million tonnes, down five per cent, as weather disrupted the crop.",
-        "url": "https://economictimes.indiatimes.com/news/economy/agriculture/india-sugar-mills-find-a-sweeter-deal-overseas-as-crop-outlook-sours-import-global-prices/articleshow/137127549.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-29T04:45:24Z"
-      },
-      {
-        "id": "346b969014af8b58",
-        "title": "Wedding-season demand, strong domestic indicators to support industrial activity in coming months: BoB",
-        "description": "Industrial activity is expected to gain support from wedding-season demand and improving indicators, despite continuing tariff and global uncertainties. Recent GST collections, export growth, automobile sales and purchasing managers’ indices point to steady economic activity in recent months. November industrial production growth slowed to 2.8%, as manufacturing weakened and mining output contracted during the month.",
-        "url": "https://economictimes.indiatimes.com/news/economy/indicators/wedding-season-demand-strong-domestic-indicators-to-support-industrial-activity-in-coming-months-bob/articleshow/137127132.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-29T04:02:30Z"
-      },
-      {
-        "id": "9a17a52907fd0b03",
-        "title": "From misty hills to global stages: How Meghalaya is turning live music into livelihoods",
-        "description": "From lively performances to literary gatherings and Garo cultural showcases, Meghalaya’s events are helping tourism reach communities across the state. Seven events brought 386,000 attendees and ₹133.42 crore in economic activity in 2025; three festivals in 2026 drew around 150,000 visitors and engaged nearly 6,500 people. Meghalaya plans permanent event venues, ongoing support for musicians, and preparations to host the National Games in March 2027.",
-        "url": "https://economictimes.indiatimes.com/news/economy/infrastructure/from-misty-hills-to-global-stages-how-meghalaya-is-turning-live-music-into-livelihoods/articleshow/137109463.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-28T12:33:55Z"
-      },
-      {
-        "id": "8dc166bb8f194c90",
-        "title": "Economists peg India's FY27 GDP growth at 7.5%, see inflation averaging 5.3%: Ficci survey",
-        "description": "Ficci's survey projects 7.5 per cent economic growth and 5.3 per cent inflation this fiscal year. Industry and services are forecast to lead growth, while agriculture may expand by 2.5 per cent. Economists expect inflation to rise before easing, with the repo rate reaching 6.25 per cent by March 2027. Respondents warn import concentration threatens supply chains and urge domestic capacity, supplier diversification and strategic reserves.",
-        "url": "https://economictimes.indiatimes.com/news/economy/finance/indias-fy27-gdp-growth-seen-at-75-inflation-at-53-ficci-survey/articleshow/137105324.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-28T09:48:45Z"
-      },
-      {
-        "id": "9621aa9ed10d5344",
-        "title": "RBI's SACHET portal gets 8,936 complaints between April-Nov against digital lending apps: Sitharaman",
-        "description": "Sitharaman told Parliament complaints about lending apps were rising, with 8,936 received through November 2026. The SACHET portal logged 3,965 complaints in 2024-25 and 2,298 in 2025-26, before the increase. RBI revoked licences of eight NBFCs over guideline violations and fraud by outsourced entities reported. Government bans illegal loan apps, prepares a whitelist, cancels mule accounts and targets shell companies.",
-        "url": "https://economictimes.indiatimes.com/news/economy/finance/rbis-sachet-portal-gets-8936-complaints-between-april-nov-against-digital-lending-apps-sitharaman/articleshow/137103287.cms",
-        "source": "Economic Times - Economy",
-        "category": "business_economy",
-        "published_at": "2026-12-28T08:31:47Z"
+        "published_at": "2027-01-01T18:20:14Z"
       }
     ],
     "world": [
       {
-        "id": "6dd555cc3a30172d",
-        "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
-        "description": "Local people were left to search for survivors on their own as mobile networks were down and roads blocked.",
-        "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
+        "id": "1892d19e19364faf",
+        "title": "Middle East crisis live: Iran’s supreme leader Mojtaba Khamenei reportedly targeted; US deploys ‘mother of all bombs’ in attacks",
+        "description": "The US said it dropped the GBU-43 Massive Ordnance Air Blast munition - considered to be the military’s most powerful non-nuclear bomb - on an island in the strait of Hormuz US and Israel launch airstrikes against Iran as Trump issues new threat What we know so far about the latest strikes Incoming US Senate majority leader Chuck Schumer has posted on social media saying he has spoken to US secretary of state Marco Rubio tonight, saying that he told Rubio that the military campaign in Iran “must end immediately”. “Trump has spent ten months digging America deeper into this disastrous war. The new Senate Democratic majority will use every constitutional tool at our disposal to rein him in.” Continue reading...",
+        "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
+        "source": "The Guardian - World",
         "category": "world",
-        "published_at": "2027-01-01T17:37:50Z"
+        "published_at": "2027-01-02T06:07:13Z"
       },
       {
-        "id": "0f6c73c345781c3e",
-        "title": "Inside Havana shipyard targeted by US strikes",
-        "description": "BBC correspondent Will Grant sees inside the destroyed Cuban military facility and naval shipyard, days after a US strike.",
-        "url": "https://www.bbc.co.uk/news/videos/c6pww7z5782ko?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
+        "id": "51ea2b9fb6925cfc",
+        "title": "Trump’s fresh attempt to wipe our Iran’s leadership appears to be a second stab at the same goal",
+        "description": "US president has not articulated a specific objective for the strikes, but repeated the litany of complaints recited after Operation Epic Fury last year It bears the hallmarks of regime change revisited – and for Iran’s revamped leadership, an attempted New Year’s Day massacre. Ten months after launching a war that he believed would herald the downfall of Tehran’s Islamic theocracy by killing off its leaders, Donald Trump is apparently taking a second stab at the same goal. Continue reading...",
+        "url": "https://www.theguardian.com/world/2027/jan/02/trumps-fresh-attempt-to-wipe-our-irans-leadership-appears-to-be-a-second-stab-at-the-same-goal",
+        "source": "The Guardian - World",
         "category": "world",
-        "published_at": "2027-01-01T17:12:38Z"
+        "published_at": "2027-01-02T06:02:31Z"
       },
       {
-        "id": "4761c0f5fb6e0cce",
-        "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
-        "description": "The head of the military complex said it housed up to 30 aerial and 50 naval drones, none of which were intended for offensive use.",
-        "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
+        "id": "9763a877420db503",
+        "title": "Perth temperature exceeds 44C as extreme heatwave grips WA and northern Australia",
+        "description": "Weather bureau warns of possible flash flooding as tropical lows develop off Queensland coast Get our breaking news email , free app or daily news podcast Perth is sweltering through its hottest day of the summer so far, with temperatures exceeding 44C and heatwave warnings in place across western and northern Australia, while tropical lows develop off Queensland. The Bureau of Meteorology (BoM) has issued an extreme heatwave warning extending into Monday for the Kimberley in northern WA, and a severe warning for the Pilbara, where temperatures were forecast to reach the high 40s inland. Continue reading...",
+        "url": "https://www.theguardian.com/australia-news/2027/jan/02/perth-in-line-for-hottest-day-of-summer-as-extreme-heatwave-grips-wa-and-northern-australia",
+        "source": "The Guardian - World",
         "category": "world",
-        "published_at": "2027-01-01T18:18:02Z"
-      },
-      {
-        "id": "0f1d1b94c6bded7b",
-        "title": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
-        "description": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
-        "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2027-01-01T22:20:53Z"
-      },
-      {
-        "id": "6f7ab794be5b8f72",
-        "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
-        "description": "As Crans-Montana remembers the 41 people killed, those left with life-changing injuries are still rebuilding their lives.",
-        "url": "https://www.bbc.co.uk/news/articles/cmy44k8v3pk1o?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2027-01-01T15:21:46Z"
-      },
-      {
-        "id": "157a93b234be8f32",
-        "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-        "description": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
-        "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2027-01-01T23:42:46Z"
-      },
-      {
-        "id": "794e4c354d445ab7",
-        "title": "In pictures: World rings in new year with spectacular celebrations",
-        "description": "People around the world ushered in 2027 with a riot of colour - see some of the best pictures.",
-        "url": "https://www.bbc.co.uk/news/articles/crgjj845g0ewo?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2027-01-01T11:47:07Z"
-      },
-      {
-        "id": "4af59a20ddcbb37e",
-        "title": "Truck explosion in New York City injures eight people",
-        "description": "The blast, which appears to be accidental according to authorities, happened in the East Village neighbourhood at midday.",
-        "url": "https://www.bbc.co.uk/news/articles/ck3008qlzrg3o?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2027-01-01T20:38:39Z"
-      },
-      {
-        "id": "f0985852d136cd9e",
-        "title": "Celebratory gunfire during Texas new year celebrations leaves one dead and eight hurt",
-        "description": "The series of shootings across Texas included several children being hurt by gunfire that fell from the sky.",
-        "url": "https://www.bbc.co.uk/news/articles/cre339210x1ko?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2027-01-01T19:52:32Z"
-      },
-      {
-        "id": "15372f75db46864e",
-        "title": "Trump raises US auto tariffs on Canada in trade war escalation",
-        "description": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
-        "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2027-01-01T04:10:27Z"
-      },
-      {
-        "id": "f5c3bd0675389c9e",
-        "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
-        "description": "Sutherland has previously denied the allegations, arguing he was acting in self-defence in the Hollywood incident.",
-        "url": "https://www.bbc.co.uk/news/articles/cmwyynz2qyvlo?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2027-01-01T01:08:55Z"
-      },
-      {
-        "id": "8b578f75cf3c4ecd",
-        "title": "Rose Bowl halted for first time ever as tornado and heavy rain slam Los Angeles",
-        "description": "Flooding, evacuations and a tornado threat forced the first-ever postponement of the New Year's Day game in its more than 100-year history.",
-        "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2027-01-01T21:48:47Z"
-      },
-      {
-        "id": "4ac98e53006750fd",
-        "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
-        "description": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day.",
-        "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2026-12-31T20:15:31Z"
-      },
-      {
-        "id": "8dd6e856996f492c",
-        "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
-        "description": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on Wednesday.",
-        "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2026-12-31T12:33:17Z"
-      },
-      {
-        "id": "11e47b53d3cb96ba",
-        "title": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
-        "description": "George Anthony Richardson says images of Boobie Ike are \"substantially\" similar to his own likeness.",
-        "url": "https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2026-12-31T17:09:13Z"
-      },
-      {
-        "id": "d67f178c42aef0d9",
-        "title": "Trump signs legislation to ban Chinese cars from US market",
-        "description": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
-        "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2026-12-31T07:20:23Z"
-      },
-      {
-        "id": "26086b128fc0d05d",
-        "title": "Tour bus crashes in Turkey, killing 23 and injuring 25",
-        "description": "The vehicle had been travelling to Georgia for new year's celebrations before it plunged 50m down a slope.",
-        "url": "https://www.bbc.co.uk/news/articles/cxg55q0zp831o?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2026-12-31T11:08:35Z"
-      },
-      {
-        "id": "8bea8b8d3f09a65d",
-        "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
-        "description": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
-        "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2026-12-31T10:52:37Z"
-      },
-      {
-        "id": "a3023d75828d083c",
-        "title": "UK woman trafficked to Epstein ranch, New Mexico investigation alleges",
-        "description": "The commission is the first state-level legislative inquiry of its kind, and was scathing of past failures by law enforcement related to Epstein.",
-        "url": "https://www.bbc.co.uk/news/articles/c39ww88kpjpro?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2026-12-31T10:11:44Z"
-      },
-      {
-        "id": "2439b1307edcd984",
-        "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
-        "description": "The retailer shut down its website earlier this month after hackers gained access to its systems.",
-        "url": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2026-12-31T01:52:39Z"
+        "published_at": "2027-01-02T04:42:53Z"
       }
     ]
   },
