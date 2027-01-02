@@ -1,5 +1,5 @@
 
-name: Test Cloudflare Workers AI
+name: Test Cloudflare AI Briefing
 
 on:
   workflow_dispatch:
@@ -8,55 +8,54 @@ permissions:
   contents: read
 
 jobs:
-  test-cloudflare:
+  test-briefing:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Test Cloudflare AI connection
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt
+
+      - name: Test one AI briefing
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           python - <<'PY'
+          from scripts.fetch_news import generate_briefing
           import json
-          import os
-          import urllib.request
-          import urllib.error
 
-          account_id = os.environ["CLOUDFLARE_ACCOUNT_ID"]
-          token = os.environ["CLOUDFLARE_API_TOKEN"]
-
-          url = (
-              f"https://api.cloudflare.com/client/v4/accounts/"
-              f"{account_id}/ai/run/@cf/meta/llama-3.1-8b-instruct"
-          )
-
-          payload = {
-              "prompt": "Reply with exactly: The Daily Brief AI connection works!"
+          story = {
+              "title": "Reserve Bank of India keeps policy interest rate unchanged",
+              "description": (
+                  "The Reserve Bank of India has kept its policy interest "
+                  "rate unchanged. The decision was announced after its "
+                  "monetary policy review."
+              ),
+              "source": "Test story",
+              "story_summary": None,
+              "why_it_matters": None,
+              "background": None,
+              "key_terms": [],
+              "briefing_status": "pending",
+              "briefing_method": None
           }
 
-          request = urllib.request.Request(
-              url,
-              data=json.dumps(payload).encode("utf-8"),
-              headers={
-                  "Authorization": f"Bearer {token}",
-                  "Content-Type": "application/json"
-              },
-              method="POST"
-          )
+          generate_briefing(story)
 
-          try:
-              with urllib.request.urlopen(request, timeout=60) as response:
-                  result = json.loads(response.read().decode("utf-8"))
+          print("\n--- AI BRIEFING TEST RESULT ---")
+          print(json.dumps(story, indent=2, ensure_ascii=False))
 
-              if not result.get("success"):
-                  raise RuntimeError("Cloudflare returned an unsuccessful response.")
+          if story["briefing_status"] != "complete":
+              raise SystemExit("AI briefing test failed.")
 
-              print("SUCCESS: Cloudflare Workers AI connection works!")
-              print(result.get("result", {}).get("response", "No text returned."))
-
-          except urllib.error.HTTPError as error:
-              print(f"Cloudflare API returned HTTP {error.code}.")
-              print(error.read().decode("utf-8")[:1500])
-              raise
+          print("\nSUCCESS: One AI briefing was generated.")
           PY
