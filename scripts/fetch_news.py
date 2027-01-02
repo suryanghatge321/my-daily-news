@@ -280,6 +280,8 @@ SOURCE:
             raise ValueError("Cloudflare returned an empty response.")
 
         # Extract the first JSON object from the AI response.
+        print("DEBUG: Raw AI response:")
+        print(repr(ai_text[:3000]))
         start = ai_text.find("{")
 
         if start == -1:
