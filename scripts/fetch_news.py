@@ -1,4 +1,3 @@
-
 import json
 import re
 import os
@@ -32,7 +31,7 @@ TIMEOUT_SECONDS = 20
 # Cloudflare Workers AI settings
 CLOUDFLARE_MODEL = "@cf/meta/llama-3.1-8b-instruct"
 AI_TIMEOUT_SECONDS = 60
-AI_MAX_TOKENS = 700
+AI_MAX_TOKENS = 900
 AI_DELAY_SECONDS = 1
 
 
@@ -123,7 +122,6 @@ def make_story(entry, feed):
     return {
         "id": story_id,
 
-        # Original RSS information
         "title": title,
         "description": description,
         "url": link,
@@ -131,13 +129,11 @@ def make_story(entry, feed):
         "category": feed["category"],
         "published_at": published,
 
-        # Structured briefing fields
         "story_summary": None,
         "why_it_matters": None,
         "background": None,
         "key_terms": [],
 
-        # Briefing status
         "briefing_status": "pending",
         "briefing_method": None
     }
@@ -201,7 +197,6 @@ def generate_briefing(story):
         f"{account_id}/ai/run/{CLOUDFLARE_MODEL}"
     )
 
-    # Limit the input size to keep requests manageable.
     title = clean_text(story["title"])[:500]
     description = clean_text(story["description"])[:4000]
 
@@ -226,6 +221,8 @@ IMPORTANT ACCURACY RULES:
 12. Do not repeat the headline just to fill the required sentence count.
 13. Do not generate code, Markdown fences or extra explanations.
 14. Return only the requested JSON object.
+15. Do not return an individual key-term object on its own.
+16. All four top-level fields must be present in the same JSON object.
 
 Return ONLY one valid JSON object.
 
@@ -286,37 +283,44 @@ SOURCE:
         if not ai_text:
             raise ValueError("Cloudflare returned an empty response.")
 
-        # Extract the first JSON object from the AI response.
-       
-        # Extract a JSON object, even when the AI adds Markdown or extra text.
-        def extract_json_object(text):
-            decoder = json.JSONDecoder()
-
-            for position, character in enumerate(text):
-                if character != "{":
-                    continue
-
-                try:
-                    value, _ = decoder.raw_decode(text[position:])
-
-                    if isinstance(value, dict):
-                        return value
-
-                except json.JSONDecodeError:
-                    continue
-
-            raise ValueError("No valid JSON object found in AI response.")
-
-
-        briefing = extract_json_object(ai_text)
-
-
         required_fields = [
             "story_summary",
             "why_it_matters",
             "background",
             "key_terms"
         ]
+
+        # Extract only a complete briefing JSON object.
+        # Ignore smaller JSON objects such as individual key terms.
+        def extract_json_object(response_text):
+            decoder = json.JSONDecoder()
+
+            for position, character in enumerate(response_text):
+                if character != "{":
+                    continue
+
+                try:
+                    value, _ = decoder.raw_decode(
+                        response_text[position:]
+                    )
+
+                    if (
+                        isinstance(value, dict)
+                        and all(
+                            field in value
+                            for field in required_fields
+                        )
+                    ):
+                        return value
+
+                except json.JSONDecodeError:
+                    continue
+
+            raise ValueError(
+                "No complete briefing JSON object found in AI response."
+            )
+
+        briefing = extract_json_object(ai_text)
 
         if not isinstance(briefing, dict):
             raise ValueError("AI response is not a JSON object.")
@@ -329,6 +333,7 @@ SOURCE:
         if missing_fields:
             print("AI returned fields:", list(briefing.keys()))
             print("Missing fields:", missing_fields)
+
             raise ValueError(
                 f"AI response is missing required fields: {missing_fields}"
             )
@@ -379,7 +384,6 @@ SOURCE:
         return True
 
     except Exception as error:
-        # Keep the original RSS story if AI generation fails.
         print(f"AI briefing failed for: {story['title']}")
         print("Reason:", str(error))
         print("Keeping original RSS information.")
