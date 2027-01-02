@@ -529,6 +529,10 @@ def main():
 
         if story["id"] in seen_stories:
             already_seen += 1
+
+            if story["category"] == "business_economy":
+                print("DEBUG: ECONOMY STORY ALREADY SEEN:", story["title"])
+
             continue
 
         fresh_stories.append(story)
