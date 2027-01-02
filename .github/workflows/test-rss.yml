@@ -51,21 +51,20 @@ jobs:
           for feed in data["failed_feeds"]:
               print("-", feed["name"], ":", feed["error"])
           PY
-          
-      - name: Publish news JSON to repository
+
+      - name: Publish news and duplicate history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add data/latest-news.json
+          git add data/latest-news.json data/seen-stories.json
 
           if ! git diff --cached --quiet; then
-            git commit -m "Update daily news"
+            git commit -m "Update daily news and story history"
             git push
           else
-            echo "No news changes to publish."
+            echo "No news or history changes to publish."
           fi
-
 
       - name: Upload collected news
         uses: actions/upload-artifact@v4
