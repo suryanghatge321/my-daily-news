@@ -133,7 +133,6 @@ def make_story(entry, feed):
 
     return {
         "id": story_id,
-
         "title": title,
         "description": description,
         "url": link,
@@ -520,36 +519,61 @@ def main():
     already_seen = 0
     invalid_dates = 0
 
+    # Track filtering results separately for each category.
+    category_filter_stats = {
+        category: {
+            "old": 0,
+            "already_seen": 0,
+            "eligible": 0,
+            "missing_dates": 0,
+            "invalid_dates": 0,
+            "future_dates": 0
+        }
+        for category in HOMEPAGE_LIMITS
+    }
+
+    economy_dates = []
+
     for story in unique_stories:
+        category = story["category"]
         published_date = parse_published_date(story["published_at"])
 
         if not story["published_at"]:
             missing_dates += 1
+            category_filter_stats[category]["missing_dates"] += 1
             continue
 
         if not published_date:
             invalid_dates += 1
+            category_filter_stats[category]["invalid_dates"] += 1
             continue
+
+        if category == "business_economy":
+            economy_dates.append(published_date)
 
         if published_date < freshness_limit:
             old_stories += 1
+            category_filter_stats[category]["old"] += 1
             continue
 
         if published_date > now:
             future_stories += 1
+            category_filter_stats[category]["future_dates"] += 1
             continue
 
         if story["id"] in seen_stories:
             already_seen += 1
+            category_filter_stats[category]["already_seen"] += 1
 
-            if story["category"] == "business_economy":
+            if category == "business_economy":
                 print("DEBUG: ECONOMY STORY ALREADY SEEN:", story["title"])
 
             continue
 
         fresh_stories.append(story)
+        category_filter_stats[category]["eligible"] += 1
 
-    # Display filtering diagnostics.
+    # Display overall filtering diagnostics.
     print("\n--- STORY FILTER DIAGNOSTICS ---")
     print("Total unique stories:", len(unique_stories))
     print("Missing publication dates:", missing_dates)
@@ -559,6 +583,23 @@ def main():
     print("Already shown:", already_seen)
     print("Fresh and eligible:", len(fresh_stories))
     print("--------------------------------")
+
+    # Display category-specific filtering diagnostics.
+    print("\n--- FILTER RESULTS BY CATEGORY ---")
+
+    for category, stats in category_filter_stats.items():
+        print(f"\n{category}:")
+        for reason, count in stats.items():
+            print(f"  {reason}: {count}")
+
+    print("----------------------------------")
+
+    # Display the publication-date range of economy stories.
+    if economy_dates:
+        print("\n--- ECONOMY PUBLICATION DATE RANGE ---")
+        print("Oldest:", min(economy_dates).isoformat())
+        print("Newest:", max(economy_dates).isoformat())
+        print("--------------------------------------")
 
     # Group stories by category.
     categories = {
