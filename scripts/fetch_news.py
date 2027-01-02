@@ -247,14 +247,16 @@ Source: {story["source"]}
         if not ai_text:
             raise ValueError("Cloudflare returned an empty response.")
 
-        # Extract the JSON object from the AI response.
+        
+        # Extract the first valid JSON object from the AI response.
         start = ai_text.find("{")
-        end = ai_text.rfind("}")
 
-        if start == -1 or end == -1:
-            raise ValueError("AI response did not contain valid JSON.")
+        if start == -1:
+            raise ValueError("AI response did not contain a JSON object.")
 
-        briefing = json.loads(ai_text[start:end + 1])
+        decoder = json.JSONDecoder()
+        briefing, _ = decoder.raw_decode(ai_text[start:])
+
 
         required_fields = [
             "story_summary",
