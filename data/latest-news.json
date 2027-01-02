@@ -1,8 +1,107 @@
 {
-  "generated_at": "2027-01-01T19:34:23.549812+00:00",
+  "generated_at": "2027-01-02T06:08:42.057010+00:00",
   "total_stories": 60,
   "categories": {
     "indian_politics": [
+      {
+        "id": "65ad2ca847fcf588",
+        "title": "IndiGo, Air India Cancel Flights To Middle East As US-Iran War Resumes",
+        "description": "Flightradar24 data showed no civilian air traffic over Iran, Iraq and Syria",
+        "url": "https://www.ndtv.com/world-news/us-israel-iran-war-news-air-traffic-hit-as-mideast-tensions-flare-airlines-issue-advisories-12540746#publisher=newsstand",
+        "source": "NDTV - India News",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T05:49:33Z"
+      },
+      {
+        "id": "c216cd13abbc1e4c",
+        "title": "JKBOSE Class 12th Result 2026 Out: Check Winter Zone Marksheet Download Link, 84% Qualify",
+        "description": "The overall pass percentage of Class 12th result stands at 84%.",
+        "url": "https://www.ndtv.com/education/jkbose-class-12th-result-2026-out-check-winter-zone-marksheet-download-link-84-qualify-12540855#publisher=newsstand",
+        "source": "NDTV - India News",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T05:29:53Z"
+      },
+      {
+        "id": "f976ab094abacc41",
+        "title": "One Tech Glitch Could Hit Multiple Banks: Is India's Banking System Prepared?",
+        "description": "The issue has come into focus following recent cyber incidents.",
+        "url": "https://www.ndtv.com/india-news/one-tech-glitch-could-hit-multiple-banks-is-indias-banking-system-prepared-12540777#publisher=newsstand",
+        "source": "NDTV - India News",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T05:00:59Z"
+      },
+      {
+        "id": "7290a003cfff770d",
+        "title": "Meghalaya Coal Mine Blast Rescue Ops Called Off After Over A Week",
+        "description": "Even as the rescue operation has ended, the police investigation into the blast continues.",
+        "url": "https://www.ndtv.com/india-news/meghalaya-coal-mine-blast-rescue-ops-called-off-after-over-a-week-12540772#publisher=newsstand",
+        "source": "NDTV - India News",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T04:57:16Z"
+      },
+      {
+        "id": "2cd296ada8ab1039",
+        "title": "\"Illegal War\": Democrats Drop Impeachment Bomb As Trump Resumes Iran Strikes",
+        "description": "Democrats has slammed Trump for resuming Iran war",
+        "url": "https://www.ndtv.com/india-news/us-iran-war-update-donald-trump-us-congress-illegal-war-democrats-drop-impeachment-bomb-as-trump-resumes-iran-strikes-12540620#publisher=newsstand",
+        "source": "NDTV - India News",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T04:51:40Z"
+      },
+      {
+        "id": "0e2d0126ae4a855e",
+        "title": "Jammu & Kashmir Avalanche Updates: Death Count In Gurez Tragedy Rises To 72",
+        "description": "Jammu & Kashmir Avalanche Updates",
+        "url": "https://www.ndtv.com/india-news/jammu-kashmir-avalanche-live-updates-gurez-bandipora-gund-gul-sheikh-village-loc-heavy-snowfall-rescue-operations-for-people-buried-under-snow-weather-12534076#publisher=newsstand",
+        "source": "NDTV - India News",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T03:16:19Z"
+      },
+      {
+        "id": "a8bd853397bb52aa",
+        "title": "SWAYAM July 2026 Semester Exam Admit Card Released: Check Direct Link To Download",
+        "description": "The exam will be conducted on January 7, 8 and 9, 2027.",
+        "url": "https://www.ndtv.com/education/swayam-july-2026-semester-exam-admit-card-released-check-direct-link-to-download-12540484#publisher=newsstand",
+        "source": "NDTV - India News",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T03:00:43Z"
+      },
+      {
+        "id": "1b3cfd3c08aae6dc",
+        "title": "JKBOSE Class 12th Result 2026 (OUT) LIVE: Winter Zone Scorecard Declared, 84% Pass",
+        "description": "The JKBOSE Class 12 Winter Zone theory exam was conducted from October 21 to November 21, 2026.",
+        "url": "https://www.ndtv.com/education/jkbose-class-12th-result-2026-live-winter-zone-scorecard-download-link-toppers-passing-marks-12540321#publisher=newsstand",
+        "source": "NDTV - India News",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T01:25:46Z"
+      },
+      {
+        "id": "c4c2b5d746808f7f",
+        "title": "More Snowfall Expected, Avalanche Threat In Himalayas Is Far From Over",
+        "description": "The snowfall expected may not be as intense as what the region witnessed during Christmas.",
+        "url": "https://www.ndtv.com/india-news/as-more-snowfall-expected-why-avalanche-threat-in-himalayas-is-far-from-over-12539239#publisher=newsstand",
+        "source": "NDTV - India News",
+        "category": "indian_politics",
+        "published_at": "2027-01-02T00:28:06Z"
+      },
+      {
+        "id": "d25a41da211f364f",
+        "title": "40-Year-Old Man Killed During New Year Celebrations In UP: Cops",
+        "description": "Accused allegedly attacked two men with sticks and iron rods.",
+        "url": "https://www.ndtv.com/india-news/40-year-old-man-killed-during-new-year-celebrations-in-ups-bareilly-cops-12539940#publisher=newsstand",
+        "source": "NDTV - India News",
+        "category": "indian_politics",
+        "published_at": "2027-01-01T19:32:47Z"
+      },
+      {
+        "id": "7afe9f0a27b441f9",
+        "title": "Bharatiya Kisan Union Leader Shot Dead In UP: Cops",
+        "description": "Manoj Teotia died on the spot, police said.",
+        "url": "https://www.ndtv.com/india-news/bharatiya-kisan-union-mandhar-leader-shot-dead-in-ups-hapur-12539892#publisher=newsstand",
+        "source": "NDTV - India News",
+        "category": "indian_politics",
+        "published_at": "2027-01-01T19:08:29Z"
+      },
       {
         "id": "19ce4ca56a092bf7",
         "title": "'Ayodhya Consecration Day' Marked On Kerala Calendar, Probe Ordered After Row",
@@ -83,105 +182,6 @@
         "source": "NDTV - India News",
         "category": "indian_politics",
         "published_at": "2027-01-01T17:12:02Z"
-      },
-      {
-        "id": "bfbc69a651fc9178",
-        "title": "'44 Seats Not Acceptable': Congress' Rajendra Gautam Throws 'Self-Respect' Jibe At Samajwadi Party",
-        "description": "Rajendra Pal Gautam, Congress' central in-charge for UP, spoke to NDTV.",
-        "url": "https://www.ndtv.com/india-news/44-seats-not-acceptable-congress-rajendra-gautam-throws-self-respect-jibe-at-samajwadi-party-12539720#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T17:01:27Z"
-      },
-      {
-        "id": "5767bbf331de2b91",
-        "title": "PM Modi Concerned Over Manipur Situation, Assured Steps To Restore Peace: Biren Singh",
-        "description": "N Biren Singh spoke to PM Modi.",
-        "url": "https://www.ndtv.com/india-news/pm-modi-concerned-over-manipur-situation-assured-steps-to-restore-peace-biren-singh-12539692#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T16:51:11Z"
-      },
-      {
-        "id": "f91cbb201ed74f43",
-        "title": "Delhi Sets Up 5-Member Panel To Study Uniform Civil Code Implementation",
-        "description": "The announcement comes a day after Chief Minister Rekha Gupta said Delhi would implement the UCC in 2027.",
-        "url": "https://www.ndtv.com/india-news/delhi-sets-up-5-member-panel-to-study-uniform-civil-code-implementation-12539658#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T16:29:14Z"
-      },
-      {
-        "id": "e427623081c5d4d2",
-        "title": "CBI Arrests 3 Union Bank Of India Officials Over Rs 1 Crore Bribery",
-        "description": "CBI has arrested the three bank employees accused of bribery.",
-        "url": "https://www.ndtv.com/india-news/cbi-arrests-3-union-bank-of-india-officials-over-rs-1-crore-bribery-12539606#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T16:11:54Z"
-      },
-      {
-        "id": "c3832568cb50d5ae",
-        "title": "Pakistan's ISI Terror Trail: Another Arrest Over Punjab Traffic Cop's Murder",
-        "description": "Police are continuing efforts to apprehend the remaining associates.",
-        "url": "https://www.ndtv.com/india-news/pakistans-isi-terror-trail-another-arrest-over-punjab-traffic-cops-murder-12539582#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T16:02:52Z"
-      },
-      {
-        "id": "488bba9773824513",
-        "title": "More Homes In Delhi: Development Body Takes Key Step To Build 12 Lakh Houses",
-        "description": "The DDA will develop city-level infrastructure and public utilities on nearly 20 hectares of land.",
-        "url": "https://www.ndtv.com/india-news/more-homes-in-delhi-dda-takes-key-step-towards-12-lakh-housing-plan-12539495#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T15:47:46Z"
-      },
-      {
-        "id": "44710b77264a8eda",
-        "title": "'Hands Stained With Blood': BJP Blames Jammu And Kashmir Government For Gurez Tragedy",
-        "description": "BJP MLA Bikram Randhawa launched a scathing attack",
-        "url": "https://www.ndtv.com/india-news/gurez-avalanche-hands-stained-with-blood-bjp-blames-jammu-and-kashmir-government-for-gurez-tragedy-12539465#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T15:35:13Z"
-      },
-      {
-        "id": "140e71f0aed60683",
-        "title": "Government Jobs In 2027: Over 25,000 Vacancies, Check Last Dates To Apply",
-        "description": "Government Jobs In 2027: Check the major recruitment drives with application deadlines falling in Jan.",
-        "url": "https://www.ndtv.com/education/government-jobs-in-2027-over-25-000-vacancies-check-last-dates-to-apply-12539428#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T15:23:55Z"
-      },
-      {
-        "id": "809ccf0afb24b24d",
-        "title": "PM Modi Responds To Bangladesh PM Tarique Rahman's New Year Greetings",
-        "description": "Rahman has also sent a Jamdani kurta to PM Modi as a New Year gift.",
-        "url": "https://www.ndtv.com/india-news/pm-modi-responds-to-bangladesh-pm-tarique-rahmans-new-year-greetings-12539390#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T15:12:18Z"
-      },
-      {
-        "id": "d1a0711ebe9fbbca",
-        "title": "\"Please, Save Us\": MLA Of Avalanche-Hit Gurez In J&K Breaks Down, Makes An Appeal",
-        "description": "Nazir Ahmed Khan Gurezi spoke to NDTV over a video link.",
-        "url": "https://www.ndtv.com/india-news/please-save-us-mla-of-avalanche-hit-gurez-in-j-k-breaks-down-makes-an-appeal-12539283#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T14:54:25Z"
-      },
-      {
-        "id": "c2364f0eda6ca237",
-        "title": "NDTV Exclusive: Customer Data Of Indian Banks Sold For $2",
-        "description": "Cybercriminals are also increasingly using AI models marketed on the dark web.",
-        "url": "https://www.ndtv.com/india-news/ndtv-exclusive-customer-data-of-indian-banks-sold-for-2-12539271#publisher=newsstand",
-        "source": "NDTV - India News",
-        "category": "indian_politics",
-        "published_at": "2027-01-01T14:47:22Z"
       }
     ],
     "business_economy": [
@@ -396,12 +396,12 @@
       },
       {
         "id": "0f1d1b94c6bded7b",
-        "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
+        "title": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
         "description": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
         "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
         "source": "BBC - World News",
         "category": "world",
-        "published_at": "2027-01-01T16:22:45Z"
+        "published_at": "2027-01-01T22:20:53Z"
       },
       {
         "id": "6f7ab794be5b8f72",
@@ -414,12 +414,12 @@
       },
       {
         "id": "157a93b234be8f32",
-        "title": "Staff temporarily pulled out of UK embassy in Iran, says Foreign Office",
-        "description": "US President Donald Trump has said there was \"nothing imminent\" planned against Iran following reports he was considering renewed strikes against the country.",
+        "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+        "description": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
         "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
         "source": "BBC - World News",
         "category": "world",
-        "published_at": "2027-01-01T19:10:11Z"
+        "published_at": "2027-01-01T23:42:46Z"
       },
       {
         "id": "794e4c354d445ab7",
@@ -433,11 +433,20 @@
       {
         "id": "4af59a20ddcbb37e",
         "title": "Truck explosion in New York City injures eight people",
-        "description": "The blast happened in the East Village neighbourhood at midday and could be heard blocks away.",
+        "description": "The blast, which appears to be accidental according to authorities, happened in the East Village neighbourhood at midday.",
         "url": "https://www.bbc.co.uk/news/articles/ck3008qlzrg3o?at_medium=RSS&at_campaign=rss",
         "source": "BBC - World News",
         "category": "world",
-        "published_at": "2027-01-01T19:12:43Z"
+        "published_at": "2027-01-01T20:38:39Z"
+      },
+      {
+        "id": "f0985852d136cd9e",
+        "title": "Celebratory gunfire during Texas new year celebrations leaves one dead and eight hurt",
+        "description": "The series of shootings across Texas included several children being hurt by gunfire that fell from the sky.",
+        "url": "https://www.bbc.co.uk/news/articles/cre339210x1ko?at_medium=RSS&at_campaign=rss",
+        "source": "BBC - World News",
+        "category": "world",
+        "published_at": "2027-01-01T19:52:32Z"
       },
       {
         "id": "15372f75db46864e",
@@ -459,12 +468,12 @@
       },
       {
         "id": "8b578f75cf3c4ecd",
-        "title": "Powerful storm threatens second tornado near Los Angeles",
-        "description": "Southern California grappling with excessive rainfall, high winds, and potential flooding.",
+        "title": "Rose Bowl halted for first time ever as tornado and heavy rain slam Los Angeles",
+        "description": "Flooding, evacuations and a tornado threat forced the first-ever postponement of the New Year's Day game in its more than 100-year history.",
         "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
         "source": "BBC - World News",
         "category": "world",
-        "published_at": "2027-01-01T16:37:30Z"
+        "published_at": "2027-01-01T21:48:47Z"
       },
       {
         "id": "4ac98e53006750fd",
@@ -537,15 +546,6 @@
         "source": "BBC - World News",
         "category": "world",
         "published_at": "2026-12-31T01:52:39Z"
-      },
-      {
-        "id": "4f400812df89e81c",
-        "title": "Former Liberia vice-president ordered back to prison over drug charges",
-        "description": "Liberia has intensified its crackdown on cocaine trafficking following major drug seizures in 2026",
-        "url": "https://www.bbc.co.uk/news/articles/crpddzjznj4yo?at_medium=RSS&at_campaign=rss",
-        "source": "BBC - World News",
-        "category": "world",
-        "published_at": "2026-12-31T06:48:52Z"
       }
     ]
   },
