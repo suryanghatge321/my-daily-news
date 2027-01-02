@@ -239,21 +239,51 @@ def main():
     seen_stories = cleaned_history
 
     # Keep only fresh, dated, previously unselected stories.
-    fresh_stories = []
+    
+# Keep only fresh, dated, previously unselected stories.
+fresh_stories = []
 
-    for story in unique_stories:
-        published_date = parse_published_date(story["published_at"])
+missing_dates = 0
+old_stories = 0
+future_stories = 0
+already_seen = 0
+invalid_dates = 0
 
-        if not published_date:
-            continue
+for story in unique_stories:
+    published_date = parse_published_date(story["published_at"])
 
-        if published_date < freshness_limit or published_date > now:
-            continue
+    if not story["published_at"]:
+        missing_dates += 1
+        continue
 
-        if story["id"] in seen_stories:
-            continue
+    if not published_date:
+        invalid_dates += 1
+        continue
 
-        fresh_stories.append(story)
+    if published_date < freshness_limit:
+        old_stories += 1
+        continue
+
+    if published_date > now:
+        future_stories += 1
+        continue
+
+    if story["id"] in seen_stories:
+        already_seen += 1
+        continue
+
+    fresh_stories.append(story)
+
+print("\n--- STORY FILTER DIAGNOSTICS ---")
+print("Total unique stories:", len(unique_stories))
+print("Missing publication dates:", missing_dates)
+print("Invalid publication dates:", invalid_dates)
+print("Older than 24 hours:", old_stories)
+print("Future publication dates:", future_stories)
+print("Already shown:", already_seen)
+print("Fresh and eligible:", len(fresh_stories))
+print("--------------------------------")
+
 
     # Group stories by category.
     categories = {
