@@ -18,8 +18,6 @@ FEEDS_FILE = ROOT / "feeds.json"
 OUTPUT_FILE = ROOT / "data" / "latest-news.json"
 SEEN_FILE = ROOT / "data" / "seen-stories.json"
 
-MAX_PER_CATEGORY = 20
-
 HOMEPAGE_LIMITS = {
     "indian_politics": 4,
     "business_economy": 3,
@@ -30,6 +28,12 @@ FRESHNESS_HOURS = 24
 SEEN_RETENTION_DAYS = 30
 HEADLINE_SIMILARITY_THRESHOLD = 0.85
 TIMEOUT_SECONDS = 20
+
+# Cloudflare Workers AI settings
+CLOUDFLARE_MODEL = "@cf/meta/llama-3.1-8b-instruct"
+AI_TIMEOUT_SECONDS = 60
+AI_MAX_TOKENS = 700
+AI_DELAY_SECONDS = 1
 
 
 def clean_text(value):
@@ -133,7 +137,7 @@ def make_story(entry, feed):
         "background": None,
         "key_terms": [],
 
-        # Indicates that the briefing has not yet been generated.
+        # Briefing status
         "briefing_status": "pending",
         "briefing_method": None
     }
@@ -181,7 +185,7 @@ def parse_published_date(value):
 
 
 def generate_briefing(story):
-    """Generate a briefing for one story using Cloudflare Workers AI."""
+    """Generate a structured briefing using Cloudflare Workers AI."""
 
     account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
     api_token = os.environ.get("CLOUDFLARE_API_TOKEN")
@@ -190,39 +194,67 @@ def generate_briefing(story):
         print("Cloudflare credentials missing. Keeping RSS version.")
         story["briefing_status"] = "rss_fallback"
         story["briefing_method"] = "rss_only"
-        return
+        return False
 
     url = (
         "https://api.cloudflare.com/client/v4/accounts/"
-        f"{account_id}/ai/run/@cf/meta/llama-3.1-8b-instruct"
+        f"{account_id}/ai/run/{CLOUDFLARE_MODEL}"
     )
 
+    # Limit the input size to keep requests manageable.
+    title = clean_text(story["title"])[:500]
+    description = clean_text(story["description"])[:4000]
+
     prompt = f"""
-You are an educational news briefing assistant.
+You are an educational news briefing assistant for The Daily Brief.
 
-Use ONLY the information in the headline and RSS description below.
-Do not invent facts, dates, names, statistics, quotations or context.
-Do not assume details that are not provided.
-If information is insufficient, clearly say so.
+Your task is to explain news in simple, neutral English.
 
-Return ONLY valid JSON with these four fields:
+IMPORTANT ACCURACY RULES:
+1. Use ONLY the information in the supplied headline and RSS description.
+2. Never invent facts, dates, names, statistics or quotations.
+3. Do not assume that an event happened unless the supplied information says so.
+4. Do not present speculation as fact.
+5. Separate confirmed information from possible implications.
+6. If information is insufficient, clearly say so.
+7. Do not invent historical background.
+8. Do not invent explanations for people, organisations or political parties.
+
+Return ONLY one valid JSON object.
+
+Use exactly this structure:
+
 {{
-  "story_summary": "3 to 4 simple English sentences",
-  "why_it_matters": "Explain why this story may matter, using only supported information",
-  "background": "Give relevant background only if supported. Otherwise say that the RSS information does not provide enough background.",
-  "key_terms": ["term 1", "term 2"]
+  "story_summary": "Write 3 to 4 simple English sentences explaining what happened.",
+  "why_it_matters": "Explain why this development may matter. Clearly distinguish possible implications from confirmed facts.",
+  "background": "Provide relevant background only if supported by the supplied information. Otherwise say that the RSS information does not provide enough background.",
+  "key_terms": [
+    {{
+      "term": "Important term",
+      "explanation": "A short and simple explanation supported by the supplied information."
+    }}
+  ]
 }}
 
-Headline: {story["title"]}
+KEY TERMS RULES:
+- Include up to 3 useful terms.
+- Each term must have a short explanation.
+- Do not invent definitions that are not supported by the supplied information.
+- Return an empty array if there are no useful terms.
 
-RSS description: {story["description"]}
+HEADLINE:
+{title}
 
-Source: {story["source"]}
+RSS DESCRIPTION:
+{description}
+
+SOURCE:
+{story["source"]}
 """
 
     payload = {
         "prompt": prompt,
-        "max_tokens": 500
+        "max_tokens": AI_MAX_TOKENS
     }
 
     request = Request(
@@ -236,7 +268,7 @@ Source: {story["source"]}
     )
 
     try:
-        with urlopen(request, timeout=60) as response:
+        with urlopen(request, timeout=AI_TIMEOUT_SECONDS) as response:
             result = json.loads(response.read().decode("utf-8"))
 
         if not result.get("success"):
@@ -247,16 +279,14 @@ Source: {story["source"]}
         if not ai_text:
             raise ValueError("Cloudflare returned an empty response.")
 
-        
-        # Extract the first valid JSON object from the AI response.
+        # Extract the first JSON object from the AI response.
         start = ai_text.find("{")
 
         if start == -1:
-            raise ValueError("AI response did not contain a JSON object.")
+            raise ValueError("AI response did not contain JSON.")
 
         decoder = json.JSONDecoder()
         briefing, _ = decoder.raw_decode(ai_text[start:])
-
 
         required_fields = [
             "story_summary",
@@ -265,38 +295,68 @@ Source: {story["source"]}
             "key_terms"
         ]
 
+        if not isinstance(briefing, dict):
+            raise ValueError("AI response is not a JSON object.")
+
         if not all(field in briefing for field in required_fields):
             raise ValueError("AI response is missing required fields.")
 
-        if not all(
-            isinstance(briefing[field], str) and briefing[field].strip()
-            for field in required_fields[:3]
-        ):
-            raise ValueError("AI returned an invalid briefing field.")
+        # Validate the three main text fields.
+        for field in required_fields[:3]:
+            if (
+                not isinstance(briefing[field], str)
+                or not briefing[field].strip()
+            ):
+                raise ValueError(f"Invalid AI field: {field}")
 
         if not isinstance(briefing["key_terms"], list):
-            raise ValueError("AI returned invalid key terms.")
+            raise ValueError("Invalid key_terms format.")
 
+        # Validate and clean the key terms.
+        clean_terms = []
+
+        for item in briefing["key_terms"][:3]:
+            if not isinstance(item, dict):
+                continue
+
+            term = item.get("term")
+            explanation = item.get("explanation")
+
+            if (
+                isinstance(term, str)
+                and term.strip()
+                and isinstance(explanation, str)
+                and explanation.strip()
+            ):
+                clean_terms.append({
+                    "term": term.strip(),
+                    "explanation": explanation.strip()
+                })
+
+        # Save the generated briefing.
         story["story_summary"] = briefing["story_summary"].strip()
         story["why_it_matters"] = briefing["why_it_matters"].strip()
         story["background"] = briefing["background"].strip()
-        story["key_terms"] = [
-            str(term).strip()
-            for term in briefing["key_terms"]
-            if str(term).strip()
-        ]
+        story["key_terms"] = clean_terms
 
         story["briefing_status"] = "complete"
         story["briefing_method"] = "cloudflare_workers_ai"
 
-        print("AI briefing generated successfully.")
+        print(f"AI briefing generated successfully: {story['title']}")
+
+        return True
 
     except Exception as error:
-        print("AI briefing failed:", str(error))
+        # Keep the original RSS story if AI generation fails.
+        print(f"AI briefing failed for: {story['title']}")
+        print("Reason:", str(error))
         print("Keeping original RSS information.")
 
         story["briefing_status"] = "rss_fallback"
         story["briefing_method"] = "rss_only"
+
+        return False
+
 
 def main():
     with FEEDS_FILE.open("r", encoding="utf-8") as file:
@@ -327,9 +387,10 @@ def main():
                 "name": feed["name"],
                 "error": str(error)
             })
+
             print(f"  FAILED: {error}")
 
-    # Remove duplicate URLs and highly similar headlines.
+    # Remove duplicate URLs and similar headlines.
     unique_stories = []
     seen_urls = set()
 
@@ -436,21 +497,46 @@ def main():
         )
 
         categories[category] = categories[category][:limit]
-    # Generate an AI briefing for only the first selected story.
-    first_story = next(
-        (
-            story
-            for category_stories in categories.values()
-            for story in category_stories
-        ),
-        None
+
+    # Generate AI briefings for all selected stories.
+    print("\n--- GENERATING DAILY AI BRIEFINGS ---")
+
+    total_selected = sum(
+        len(category_stories)
+        for category_stories in categories.values()
     )
 
-    if first_story:
-        print("\nGenerating AI briefing for one test story...")
-        generate_briefing(first_story)
-    else:
-        print("No selected stories available for AI briefing.")
+    ai_success = 0
+    ai_fallback = 0
+    processed = 0
+
+    for category, category_stories in categories.items():
+        print(f"\nProcessing category: {category}")
+
+        for story in category_stories:
+            processed += 1
+
+            print(
+                f"\nStory {processed}/{total_selected}: "
+                f"{story['title']}"
+            )
+
+            success = generate_briefing(story)
+
+            if success:
+                ai_success += 1
+            else:
+                ai_fallback += 1
+
+            # Pause between requests.
+            if processed < total_selected:
+                time.sleep(AI_DELAY_SECONDS)
+
+    print("\n--- AI BRIEFING RESULTS ---")
+    print("Stories selected:", total_selected)
+    print("AI briefings completed:", ai_success)
+    print("RSS fallbacks:", ai_fallback)
+    print("---------------------------")
 
     # Mark selected stories as shown.
     for category_stories in categories.values():
@@ -462,7 +548,9 @@ def main():
     # Prepare the output JSON.
     result = {
         "generated_at": now.isoformat(),
-        "total_stories": sum(len(items) for items in categories.values()),
+        "total_stories": total_selected,
+        "ai_briefings_completed": ai_success,
+        "rss_fallbacks": ai_fallback,
         "categories": categories,
         "failed_feeds": failed_feeds
     }
@@ -474,7 +562,7 @@ def main():
 
     print("\nRSS collection completed.")
     print(f"Fresh stories collected: {len(fresh_stories)}")
-    print(f"Stories selected: {result['total_stories']}")
+    print(f"Stories selected: {total_selected}")
 
     for category, items in categories.items():
         print(f"{category}: {len(items)} stories")
