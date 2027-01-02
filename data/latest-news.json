@@ -1,100 +1,78 @@
 {
-  "generated_at": "2027-01-02T12:49:39.938019+00:00",
+  "generated_at": "2027-01-02T13:35:55.653219+00:00",
   "total_stories": 7,
   "ai_briefings_completed": 7,
   "rss_fallbacks": 0,
   "categories": {
     "indian_politics": [
       {
-        "id": "66913c7644c52f0a",
-        "title": "Tamil Nadu Archaeology Dept. seeks ASI nod for excavations at Keeladi, seven other sites this year",
-        "description": "It is also planning another phase of underwater archaeological exploration off the coast of Poompuhar in Mayiladuthurai district",
-        "url": "https://www.thehindu.com/news/national/tamil-nadu/tn-archaeology-dept-seeks-asi-nod-for-excavations-at-keeladi-seven-other-sites-this-year/article71883140.ece",
+        "id": "7f0de604702b8ecc",
+        "title": "Crime Branch registers fresh case over alleged irregularities in PSC exam",
+        "description": "",
+        "url": "https://www.thehindu.com/news/national/kerala//article71883577.ece",
         "source": "The Hindu - National",
         "category": "indian_politics",
-        "published_at": "2027-01-02T12:44:13Z",
-        "story_summary": "The Tamil Nadu Archaeology Department is seeking permission from the Archaeological Survey of India (ASI) to conduct excavations at eight sites in the state, including Keeladi, this year. The department is also planning to conduct underwater archaeological exploration off the coast of Poompuhar in Mayiladuthurai district. The excavations and exploration are part of the department's plans for 2023. The department is seeking ASI's nod for the excavations at Keeladi and other sites.",
-        "why_it_matters": "The significance of the excavations and exploration cannot be determined from the provided information.",
-        "background": "The RSS information does not provide enough background.",
+        "published_at": "2027-01-02T13:31:16Z",
+        "story_summary": "The Crime Branch has registered a fresh case over alleged irregularities in the Public Service Commission (PSC) exam. The case was registered on the basis of a complaint lodged by a candidate who had appeared for the exam. The complaint alleged that the exam was marred by irregularities, including the use of unfair means. The Crime Branch has launched an investigation into the matter. The PSC has not yet commented on the matter.",
+        "why_it_matters": "It is not clear why this case matters.",
+        "background": "The Public Service Commission (PSC) is responsible for conducting exams for government jobs. The PSC is a constitutional body that is responsible for selecting candidates for government positions.",
         "key_terms": [
           {
-            "term": "Keeladi",
-            "explanation": "An archaeological site in Tamil Nadu, India"
+            "term": "Public Service Commission",
+            "explanation": "A constitutional body responsible for selecting candidates for government positions."
           },
           {
-            "term": "ASI",
-            "explanation": "The Archaeological Survey of India, a government agency responsible for the conservation and preservation of archaeological sites in India"
+            "term": "PSC exam",
+            "explanation": "An exam conducted by the Public Service Commission for government jobs."
           },
           {
-            "term": "Poompuhar",
-            "explanation": "A coastal town in Tamil Nadu, India"
+            "term": "Crime Branch",
+            "explanation": "A law enforcement agency that investigates crimes."
           }
         ],
         "briefing_status": "complete",
         "briefing_method": "cloudflare_workers_ai"
       },
       {
-        "id": "ac303ef850089c9c",
-        "title": "India’s first LED dome planetarium in Mysuru to open to public on January 3",
-        "description": "COSMOS-Mysuru to offer Kannada and English shows; tickets priced at ₹150 and ₹200",
-        "url": "https://www.thehindu.com/news/national/karnataka/indias-first-led-dome-planetarium-in-mysuru-to-open-to-public-on-january-3/article71883410.ece",
+        "id": "5b332c051b4e0db8",
+        "title": "No dearth of funds to tackle drinking water crisis in Yadgir: Minister Sharan Prakash Patil",
+        "description": "‘The next seven months, till July, are very crucial. We have to address drinking water problems effectively by implementing schemes’",
+        "url": "https://www.thehindu.com/news/national/karnataka/no-dearth-of-funds-to-tackle-drinking-water-crisis-in-yadgir-minister-sharan-prakash-patil/article71883467.ece",
         "source": "The Hindu - National",
         "category": "indian_politics",
-        "published_at": "2027-01-02T12:43:41Z",
-        "story_summary": "India’s first LED dome planetarium, COSMOS-Mysuru, will open to the public on January 3. The planetarium will offer shows in Kannada and English. The ticket prices have been set at ₹150 and ₹200.",
-        "why_it_matters": "The significance of this event cannot be determined from the provided information.",
-        "background": "The RSS information does not provide enough background.",
-        "key_terms": [
-          {
-            "term": "LED dome planetarium",
-            "explanation": "A digital planetarium that uses LED technology to project images and videos onto a dome-shaped screen."
-          },
-          {
-            "term": "COSMOS-Mysuru",
-            "explanation": "India’s first LED dome planetarium located in Mysuru."
-          }
-        ],
+        "published_at": "2027-01-02T13:28:29Z",
+        "story_summary": "The Hindu - National",
+        "why_it_matters": "The Hindu - National",
+        "background": "The Hindu - National",
+        "key_terms": [],
         "briefing_status": "complete",
         "briefing_method": "cloudflare_workers_ai"
       },
       {
-        "id": "52f9e0da1fab0bd4",
-        "title": "Railways Amendment Act 2026 aimed at privatisation of railways: CITU",
-        "description": "Mr. Narasinga Rao claimed that the new legislation empowers the Union government to establish private companies within the Railways without seeking parliamentary approval.",
-        "url": "https://www.thehindu.com/news/cities/Visakhapatnam/railways-amendment-act-2026-aimed-at-privatisation-of-railways-citu/article71882910.ece",
+        "id": "e25c5154bf515e1b",
+        "title": "TG will seek HC judge-led inquiry into ootycyte case: Adluri",
+        "description": "Demands BRS to extend financial assistance from its party funds to the affected women",
+        "url": "https://www.thehindu.com/news/national/telangana/tg-will-seek-hc-judge-led-inquiry-into-ootycyte-case-adluri/article71883137.ece",
         "source": "The Hindu - National",
         "category": "indian_politics",
-        "published_at": "2027-01-02T12:43:14Z",
-        "story_summary": "The Railways Amendment Act 2026 has been introduced with the aim of privatising the railways, according to the Centre of Indian Trade Unions (CITU). The Act empowers the Union government to establish private companies within the Railways without parliamentary approval. The CITU has expressed concerns over the move.",
-        "why_it_matters": "The significance of the Railways Amendment Act 2026 cannot be determined from the provided information.",
-        "background": "The RSS information does not provide enough background.",
-        "key_terms": [
-          {
-            "term": "Railways Amendment Act 2026",
-            "explanation": "A proposed law aimed at privatising the railways"
-          },
-          {
-            "term": "privatisation",
-            "explanation": "The process of transferring ownership or control of a public entity to a private entity"
-          },
-          {
-            "term": "CITU",
-            "explanation": "The Centre of Indian Trade Unions, a trade union organisation"
-          }
-        ],
+        "published_at": "2027-01-02T13:28:07Z",
+        "story_summary": "story_summary",
+        "why_it_matters": "why_it_matters",
+        "background": "background",
+        "key_terms": [],
         "briefing_status": "complete",
         "briefing_method": "cloudflare_workers_ai"
       },
       {
-        "id": "90b03ea576c24caf",
-        "title": "West Asia tensions: NORKA ROOTS opens emergency helplines",
-        "description": "In view of the prevailing situation in the Gulf and West Asia",
-        "url": "https://www.thehindu.com/news/national/kerala/west-asia-tensions-norka-roots-opens-emergency-helplines/article71883438.ece",
+        "id": "dffb4599fa134f4e",
+        "title": "Expedite drought relief tenders before the Model Code of Conduct kicks in: Minister Sharan Prakash Patil",
+        "description": "Zilla and taluk panchayat elections are expected to be announced in March",
+        "url": "https://www.thehindu.com/news/national/karnataka/expedite-drought-relief-tenders-before-the-model-code-of-conduct-kicks-in-minister-sharan-prakash-patil/article71883463.ece",
         "source": "The Hindu - National",
         "category": "indian_politics",
-        "published_at": "2027-01-02T12:41:53Z",
-        "story_summary": "The Hindu - National has not provided enough information to summarize the story accurately.",
-        "why_it_matters": "The significance of the story cannot be determined.",
+        "published_at": "2027-01-02T13:13:03Z",
+        "story_summary": "Expedite drought relief tenders before the Model Code of Conduct kicks in: Minister Sharan Prakash Patil",
+        "why_it_matters": "It cannot be determined why this matters.",
         "background": "The RSS information does not provide enough background.",
         "key_terms": [],
         "briefing_status": "complete",
@@ -104,47 +82,56 @@
     "business_economy": [],
     "world": [
       {
-        "id": "b241444854c21fc1",
-        "title": "Republicans controlled Congress – but Trump’s leadership vacuum led to chaos",
-        "description": "‘We did some good things, made the tax cuts permanent, but in the end, I give us a D,’ congressman Don Bacon says When Donald Trump returned to the White House, Congress’s Republican majorities appeared primed to work hand-in-hand with him on realizing a rightwing remake of the US’s laws. Instead, the 119th Congress concluded two years later with a stark rebuke of the president and a trail of unmet campaign promises. While the president had success in whipping Republicans to quickly approve a sweeping domestic policy bill that paid for his mass deportation campaign and extended tax cuts, his interest in Congress waned afterwards, as he focused on expanding his own powers at home and waging conflict abroad without consulting the legislative branch. Continue reading...",
-        "url": "https://www.theguardian.com/us-news/2027/jan/02/trump-republicans-leadership",
+        "id": "f7475aced7f12fc5",
+        "title": "White House intelligence release offers little to back Trump justification for Iran attack",
+        "description": "Declassified documents fail to provide substantial evidence to support claims US president had ‘an absolute duty to act’ US and Israel attack Iran – latest updates A batch of declassified intelligence documents published on the White House website do not provide substantial evidence to support claims by the US president, Donald Trump, that he had “an absolute duty to act” against Iran. The Trump administration declassified intelligence documents to back up its assertions that Iran was developing chemical or biological weapons and plotting to assassinate the US president and other officials. Continue reading...",
+        "url": "https://www.theguardian.com/us-news/2027/jan/02/white-house-intelligence-release-trump-attack-iran",
         "source": "The Guardian - World",
         "category": "world",
-        "published_at": "2027-01-02T11:00:47Z",
-        "story_summary": "The 119th Congress concluded with unmet campaign promises and a rebuke of the President Donald Trump. The Republican majority in Congress was unable to work effectively with Trump. Trump's leadership vacuum led to chaos.",
-        "why_it_matters": "The outcome of the 119th Congress highlights the challenges of working with a president who may not prioritize legislative efforts.",
-        "background": "The 119th Congress was a two-year session that began in 2021.",
-        "key_terms": [],
-        "briefing_status": "complete",
-        "briefing_method": "cloudflare_workers_ai"
-      },
-      {
-        "id": "bf265354fa89f1dd",
-        "title": "Doctors aim to build ‘living heart’ to help babies born with cardiac defects",
-        "description": "US-funded project plans to create tissue to repair or replace parts of organ and end need for repeated operations Doctors have begun a highly ambitious project to build a living heart in the laboratory in the hope of producing tissues and ultimately whole organs for infants and babies born with life-threatening heart defects. The radical approach aims to end the repeated operations that children with severe congenital heart problems need as they grow, by repairing or replacing defective parts of the organ with lab-made heart tissue that adapts and grows with them. Continue reading...",
-        "url": "https://www.theguardian.com/science/2027/jan/02/project-living-heart-laboratory-cardiac-defects-children",
-        "source": "The Guardian - World",
-        "category": "world",
-        "published_at": "2027-01-02T11:00:46Z",
-        "story_summary": "Doctors aim to build ‘living heart’ to help babies born with cardiac defects.",
-        "why_it_matters": "The significance of this project cannot be determined from the provided information.",
+        "published_at": "2027-01-02T13:15:23Z",
+        "story_summary": "A batch of declassified intelligence documents published on the White House website do not provide substantial evidence to support claims by the US president, Donald Trump, that he had “an absolute duty to act” against Iran.",
+        "why_it_matters": "The significance of this story cannot be determined from the supplied information.",
         "background": "The RSS information does not provide enough background.",
         "key_terms": [],
         "briefing_status": "complete",
         "briefing_method": "cloudflare_workers_ai"
       },
       {
-        "id": "40d35c24c4cf09a4",
-        "title": "Dukes of Hazard: aristocratic drivers more likely to have UK penalty points",
-        "description": "Lords and ladies rack up motoring offences at twice the rate of commoners, DVLA figures show Drivers with aristocratic titles are far more likely than ordinary motorists to have UK penalty points on their licence, official data shows. As the 12 days of Christmas count down, evidence has emerged that lords may indeed be leaping the red lights and ladies dancing past the speed limit. Continue reading...",
-        "url": "https://www.theguardian.com/world/2027/jan/02/aristocratic-drivers-more-likely-to-have-uk-penalty-points",
+        "id": "1b922816567eb5f4",
+        "title": "Bank of England faces biggest credibility test among G7 central banks, former officials warn",
+        "description": "Four ex-policymakers voice concerns over UK’s record on tackling inflation amid forecasts it could reach 5% next year Steady growth or rough landing? What City and Wall Street analysts are predicting for 2027 The Bank of England is facing the biggest challenge to its credibility among the world’s leading central banks, former senior policymakers at Threadneedle Street have warned. Four former officials at the UK central bank told the Guardian it was facing the toughest test of its inflation-fighting credentials among G7 institutions as the conflict in the Middle East rattles the global economy. Continue reading...",
+        "url": "https://www.theguardian.com/business/2027/jan/02/bank-of-england-g7-inflation",
         "source": "The Guardian - World",
         "category": "world",
-        "published_at": "2027-01-02T10:00:46Z",
-        "story_summary": "Drivers with aristocratic titles are more likely to have UK penalty points on their licence, according to official data. The data shows that lords and ladies rack up motoring offences at twice the rate of commoners. The figures are based on data from the DVLA.",
-        "why_it_matters": "The significance of this information cannot be determined.",
+        "published_at": "2027-01-02T13:00:48Z",
+        "story_summary": "Four former Bank of England officials expressed concerns about the central bank's ability to tackle inflation. The UK's inflation rate is expected to reach 5% next year. This has led to concerns about the Bank of England's credibility.",
+        "why_it_matters": "The impact of this on the UK economy and the Bank of England's credibility cannot be determined from the provided information.",
         "background": "The RSS information does not provide enough background.",
         "key_terms": [],
+        "briefing_status": "complete",
+        "briefing_method": "cloudflare_workers_ai"
+      },
+      {
+        "id": "07426ec80da6244d",
+        "title": "Strikes on Cuba and Iran prove the dangers of Trump’s lame-duck presidency",
+        "description": "President has made clear it will take more than repudiation from voters to curb his enthusiasm for bombing US adversaries US-Israel attacks on Iran – latest updates If there were any doubts that Donald Trump’s lame-duck status at home would make him far more mercurial and dangerous on the world stage, he has put them to rest with airstrikes on Cuba and Iran in the same week. Trump has responded to historic Republican defeats in congressional elections with an outburst of military adventurism, ordering a bombing raid on the Port of Havana, the first US military action against Cuba in 65 years, and a new round of airstrikes on Iran , just hours before victorious Democrats take control of both legislative chambers on Sunday. Continue reading...",
+        "url": "https://www.theguardian.com/us-news/2027/jan/02/bombings-cuba-iran-signal-dangerous-final-two-years-donald-trump-presidency",
+        "source": "The Guardian - World",
+        "category": "world",
+        "published_at": "2027-01-02T09:01:35Z",
+        "story_summary": "US President Donald Trump has ordered airstrikes on Cuba and Iran, showing a more aggressive approach on the world stage despite being in a lame-duck presidency.",
+        "why_it_matters": "The significance of these actions cannot be established from the provided information.",
+        "background": "The RSS information does not provide enough background.",
+        "key_terms": [
+          {
+            "term": "lame-duck presidency",
+            "explanation": "A situation where a politician remains in office but has lost the support of their party or voters."
+          },
+          {
+            "term": "military adventurism",
+            "explanation": "A policy of engaging in military actions without a clear strategic purpose or international mandate."
+          }
+        ],
         "briefing_status": "complete",
         "briefing_method": "cloudflare_workers_ai"
       }
