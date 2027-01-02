@@ -5,7 +5,7 @@ import hashlib
 import html
 import time
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from urllib.request import Request, urlopen
 
 import feedparser
@@ -14,13 +14,18 @@ import feedparser
 ROOT = Path(__file__).resolve().parent.parent
 FEEDS_FILE = ROOT / "feeds.json"
 OUTPUT_FILE = ROOT / "data" / "latest-news.json"
+SEEN_FILE = ROOT / "data" / "seen-stories.json"
 
 MAX_PER_CATEGORY = 20
+
 HOMEPAGE_LIMITS = {
     "indian_politics": 4,
     "business_economy": 3,
     "world": 3
 }
+
+FRESHNESS_HOURS = 24
+SEEN_RETENTION_DAYS = 30
 TIMEOUT_SECONDS = 20
 
 
@@ -29,7 +34,6 @@ def clean_text(value):
     value = html.unescape(str(value or ""))
     value = re.sub(r"<[^>]+>", " ", value)
     return re.sub(r"\s+", " ", value).strip()
-
 
 
 def fetch_feed(feed):
@@ -52,7 +56,6 @@ def fetch_feed(feed):
 
     print("Entries found:", len(parsed.entries))
     print("Parser warning:", getattr(parsed, "bozo_exception", None))
-    print("Response preview:", content[:250])
 
     if not parsed.entries:
         raise ValueError("No articles found. Check diagnostic output above.")
@@ -86,7 +89,7 @@ def make_story(entry, feed):
     published = get_date(entry)
 
     story_id = hashlib.sha256(
-        link.encode("utf-8")
+        link.rstrip("/").lower().encode("utf-8")
     ).hexdigest()[:16]
 
     return {
@@ -98,6 +101,47 @@ def make_story(entry, feed):
         "category": feed["category"],
         "published_at": published
     }
+
+
+def load_seen_stories():
+    """Load previously published story IDs."""
+    if not SEEN_FILE.exists():
+        return {}
+
+    try:
+        with SEEN_FILE.open("r", encoding="utf-8") as file:
+            data = json.load(file)
+
+        return data if isinstance(data, dict) else {}
+
+    except (json.JSONDecodeError, OSError):
+        print("Warning: Could not read previous story history.")
+        return {}
+
+
+def save_seen_stories(seen_stories):
+    """Save story history for future editions."""
+    SEEN_FILE.parent.mkdir(parents=True, exist_ok=True)
+
+    with SEEN_FILE.open("w", encoding="utf-8") as file:
+        json.dump(seen_stories, file, indent=2)
+
+
+def parse_published_date(value):
+    """Convert an ISO publication date into a timezone-aware datetime."""
+    if not value:
+        return None
+
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+
+        return parsed.astimezone(timezone.utc)
+
+    except (ValueError, TypeError):
+        return None
 
 
 def main():
@@ -130,35 +174,83 @@ def main():
             })
             print(f"  FAILED: {error}")
 
-    # Remove duplicate links and repeated headlines.
+    # Remove duplicate URLs.
     unique_stories = []
-    seen = set()
+    seen_urls = set()
 
     for story in stories:
         key = story["url"].rstrip("/").lower()
 
-        if key not in seen:
-            seen.add(key)
+        if key not in seen_urls:
+            seen_urls.add(key)
             unique_stories.append(story)
 
-    # Group stories and limit the number per category.
+    # Load previously selected stories.
+    seen_stories = load_seen_stories()
+
+    now = datetime.now(timezone.utc)
+    freshness_limit = now - timedelta(hours=FRESHNESS_HOURS)
+    retention_limit = now - timedelta(days=SEEN_RETENTION_DAYS)
+
+    # Remove old entries from tracking history.
+    cleaned_history = {}
+
+    for story_id, seen_at in seen_stories.items():
+        seen_date = parse_published_date(seen_at)
+
+        if seen_date and seen_date >= retention_limit:
+            cleaned_history[story_id] = seen_at
+
+    seen_stories = cleaned_history
+
+    # Keep only fresh, dated, previously unselected stories.
+    fresh_stories = []
+
+    for story in unique_stories:
+        published_date = parse_published_date(story["published_at"])
+
+        if not published_date:
+            continue
+
+        if published_date < freshness_limit or published_date > now:
+            continue
+
+        if story["id"] in seen_stories:
+            continue
+
+        fresh_stories.append(story)
+
+    # Group stories by category.
     categories = {
         "indian_politics": [],
         "business_economy": [],
         "world": []
     }
 
-    for story in unique_stories:
+    for story in fresh_stories:
         category = story["category"]
 
         if category in categories:
             categories[category].append(story)
 
-    for category in categories:
-        categories[category] = categories[category][:MAX_PER_CATEGORY]
+    # Sort newest first and select homepage stories.
+    for category, limit in HOMEPAGE_LIMITS.items():
+        categories[category].sort(
+            key=lambda story: story["published_at"],
+            reverse=True
+        )
+
+        categories[category] = categories[category][:limit]
+
+    # Mark selected stories as shown.
+    for category_stories in categories.values():
+        for story in category_stories:
+            seen_stories[story["id"]] = now.isoformat()
+
+    save_seen_stories(seen_stories)
 
     result = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": now.isoformat(),
         "total_stories": sum(len(items) for items in categories.values()),
         "categories": categories,
         "failed_feeds": failed_feeds
@@ -170,9 +262,15 @@ def main():
         json.dump(result, file, indent=2, ensure_ascii=False)
 
     print("\nRSS collection completed.")
-    print(f"Total unique stories: {result['total_stories']}")
+    print(f"Fresh stories collected: {len(fresh_stories)}")
+    print(f"Stories selected: {result['total_stories']}")
+
+    for category, items in categories.items():
+        print(f"{category}: {len(items)} stories")
+
     print(f"Failed feeds: {len(failed_feeds)}")
     print(f"Output saved to: {OUTPUT_FILE}")
+    print(f"History saved to: {SEEN_FILE}")
 
 
 if __name__ == "__main__":
