@@ -350,11 +350,17 @@ SOURCE:
             )
 
         for field in required_fields[:3]:
-            if (
-                not isinstance(briefing[field], str)
-                or not briefing[field].strip()
-            ):
-                raise ValueError(f"Invalid AI field: {field}")
+            if not isinstance(briefing[field], str):
+                raise ValueError(f"Invalid AI field type: {field}")
+
+            if not briefing[field].strip():
+                if field == "why_it_matters":
+                    briefing[field] = (
+                        "The supplied information does not establish "
+                        "why this development matters."
+                    )
+                else:
+                    raise ValueError(f"Empty AI field: {field}")
 
         if not isinstance(briefing["key_terms"], list):
             raise ValueError("Invalid key_terms format.")
