@@ -287,13 +287,29 @@ SOURCE:
             raise ValueError("Cloudflare returned an empty response.")
 
         # Extract the first JSON object from the AI response.
-        start = ai_text.find("{")
+       
+        # Extract a JSON object, even when the AI adds Markdown or extra text.
+        def extract_json_object(text):
+            decoder = json.JSONDecoder()
 
-        if start == -1:
-            raise ValueError("AI response did not contain JSON.")
+            for position, character in enumerate(text):
+                if character != "{":
+                    continue
 
-        decoder = json.JSONDecoder()
-        briefing, _ = decoder.raw_decode(ai_text[start:])
+                try:
+                    value, _ = decoder.raw_decode(text[position:])
+
+                    if isinstance(value, dict):
+                        return value
+
+                except json.JSONDecodeError:
+                    continue
+
+            raise ValueError("No valid JSON object found in AI response.")
+
+
+        briefing = extract_json_object(ai_text)
+
 
         required_fields = [
             "story_summary",
