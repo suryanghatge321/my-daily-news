@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
   <title>The Daily Brief | Understand the World</title>
+
   <style>
     :root {
       --bg: #f5f6f8;
@@ -99,9 +100,7 @@
       cursor: pointer;
     }
 
-    .hero {
-      padding: 55px 0 35px;
-    }
+    .hero { padding: 55px 0 35px; }
 
     .eyebrow {
       color: var(--accent);
@@ -297,6 +296,89 @@
       text-align: center;
     }
 
+    /* News story cards */
+
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 15px;
+    }
+
+    .story-card h3 {
+      font-size: 20px;
+      line-height: 1.4;
+      margin: 5px 0 10px;
+    }
+
+    .story-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 8px 0;
+    }
+
+    .story-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 14px;
+    }
+
+    .story-source { font-weight: bold; }
+
+    .story-link {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .story-link:hover { text-decoration: underline; }
+
+    .briefing-block {
+      border-top: 1px solid var(--border);
+      margin-top: 17px;
+      padding-top: 12px;
+    }
+
+    .briefing-block h4 {
+      font-size: 13px;
+      margin: 12px 0 3px;
+      color: var(--text);
+    }
+
+    .briefing-block p {
+      margin: 4px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .key-term {
+      padding: 10px 12px;
+      background: var(--soft);
+      border-radius: 7px;
+      margin-top: 8px;
+    }
+
+    .key-term strong {
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .key-term p {
+      margin: 3px 0 0;
+      font-size: 13px;
+    }
+
+    .briefing-status {
+      display: inline-block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 10px;
+    }
+
     @media (max-width: 650px) {
       .topbar {
         flex-wrap: wrap;
@@ -326,53 +408,17 @@
       .section-heading h2 { font-size: 22px; }
 
       .learning { padding: 19px; }
+
+      .story-card { padding: 17px; }
     }
-    
-.story-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 22px;
-  margin-bottom: 13px;
-}
-
-.story-card h3 {
-  font-size: 20px;
-  line-height: 1.4;
-  margin: 5px 0 10px;
-}
-
-.story-card p {
-  color: var(--muted);
-  font-size: 14px;
-  margin: 8px 0;
-}
-
-.story-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 14px;
-}
-
-.story-link {
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.story-source {
-  font-weight: bold;
-}
-
   </style>
 </head>
 
 <body>
+
 <header>
   <div class="container topbar">
+
     <a class="brand" href="#">The Daily<span>Brief.</span></a>
 
     <button class="theme-btn" id="themeToggle"
@@ -386,13 +432,18 @@
       <a href="#glossary">Glossary</a>
       <a href="#archive">Archive</a>
     </nav>
+
   </div>
 </header>
 
 <main class="container">
+
   <div class="hero">
+
     <div class="eyebrow">Your personal news companion</div>
+
     <h1>Understand the world, one day at a time.</h1>
+
     <p>
       Important news explained in simple English.
       Understand what's happening today, why it matters,
@@ -404,24 +455,30 @@
       <span>☕ 15-minute read</span>
       <span>📍 India edition</span>
     </div>
+
   </div>
 
   <div class="stats">
+
     <div class="stat">
       <span class="number">04</span>
       <span class="label">Indian politics stories</span>
     </div>
+
     <div class="stat">
       <span class="number">03</span>
       <span class="label">Business & economy stories</span>
     </div>
+
     <div class="stat">
       <span class="number">03</span>
       <span class="label">World news stories</span>
     </div>
+
   </div>
 
   <section id="politics">
+
     <div class="section-heading">
       <div>
         <div class="eyebrow">Section 01</div>
@@ -430,12 +487,15 @@
       </div>
       <span class="section-number">01</span>
     </div>
+
     <div id="politicsStories">
       <div class="empty-card">Loading politics stories...</div>
     </div>
+
   </section>
 
   <section id="economy">
+
     <div class="section-heading">
       <div>
         <div class="eyebrow">Section 02</div>
@@ -444,26 +504,32 @@
       </div>
       <span class="section-number">02</span>
     </div>
+
     <div id="economyStories">
       <div class="empty-card">Loading business stories...</div>
     </div>
+
   </section>
 
   <section id="world">
+
     <div class="section-heading">
       <div>
         <div class="eyebrow">Section 03</div>
         <h2>World News</h2>
-        <p>Ten minutes of understanding what's happening around the world.</p>
+        <p>Understand important developments around the world.</p>
       </div>
       <span class="section-number">03</span>
     </div>
+
     <div id="worldStories">
       <div class="empty-card">Loading world stories...</div>
     </div>
+
   </section>
 
   <section id="history">
+
     <div class="section-heading">
       <div>
         <div class="eyebrow">Learn something every day</div>
@@ -473,18 +539,27 @@
     </div>
 
     <div class="learning">
+
       <span class="tag">Lesson 01 · Starting point</span>
+
       <h3>India before Independence</h3>
+
       <p>
         Begin your journey by understanding British rule,
         the freedom movement and the events that eventually
         led to India's Independence in 1947.
       </p>
-      <div class="lesson-meta">NEXT: INDIA'S INDEPENDENCE · 15 AUGUST 1947</div>
+
+      <div class="lesson-meta">
+        NEXT: INDIA'S INDEPENDENCE · 15 AUGUST 1947
+      </div>
+
     </div>
+
   </section>
 
   <section id="glossary">
+
     <div class="section-heading">
       <div>
         <div class="eyebrow">Build your vocabulary</div>
@@ -494,37 +569,47 @@
     </div>
 
     <input class="search-box" id="glossarySearch"
-      type="search" placeholder="Search terms, e.g. Parliament..."
+      type="search"
+      placeholder="Search terms, e.g. Parliament..."
       aria-label="Search glossary">
 
     <div id="glossaryItems">
+
       <div class="glossary-result">
         <strong>Constitution</strong>
         <p>The fundamental set of rules and principles that defines how a country is governed.</p>
       </div>
+
       <div class="glossary-result">
         <strong>Parliament</strong>
         <p>India's central law-making institution, consisting of the Lok Sabha and Rajya Sabha, along with the President.</p>
       </div>
+
       <div class="glossary-result">
         <strong>Coalition Government</strong>
         <p>A government formed by two or more political parties working together.</p>
       </div>
+
       <div class="glossary-result">
         <strong>GDP</strong>
         <p>Gross Domestic Product: the total value of goods and services produced within a country during a period.</p>
       </div>
+
       <div class="glossary-result">
         <strong>Inflation</strong>
         <p>A general rise in prices over time, which reduces the purchasing power of money.</p>
       </div>
+
     </div>
+
     <p id="noResults" class="hidden" style="color:var(--muted)">
       No matching terms found.
     </p>
+
   </section>
 
   <section id="archive">
+
     <div class="section-heading">
       <div>
         <div class="eyebrow">Look back and learn</div>
@@ -532,11 +617,14 @@
         <p>Revisit previous briefings and connect the dots over time.</p>
       </div>
     </div>
+
     <div class="archive-card">
       Your daily editions will be saved here automatically once the
       publishing system is connected.
     </div>
+
   </section>
+
 </main>
 
 <footer>
@@ -548,7 +636,9 @@
 </footer>
 
 <script>
+
   // Dark mode
+
   const themeToggle = document.getElementById("themeToggle");
 
   if (localStorage.getItem("dailyBriefTheme") === "dark") {
@@ -557,20 +647,28 @@
 
   function updateThemeButton() {
     const isDark = document.body.classList.contains("dark");
-    themeToggle.textContent = isDark ? "☀️ Light mode" : "🌙 Dark mode";
+    themeToggle.textContent = isDark
+      ? "☀️ Light mode"
+      : "🌙 Dark mode";
   }
 
   updateThemeButton();
 
   themeToggle.addEventListener("click", () => {
     document.body.classList.toggle("dark");
+
     const theme = document.body.classList.contains("dark")
-      ? "dark" : "light";
+      ? "dark"
+      : "light";
+
     localStorage.setItem("dailyBriefTheme", theme);
+
     updateThemeButton();
   });
 
+
   // Current date in Indian time
+
   document.getElementById("todayDate").textContent =
     new Intl.DateTimeFormat("en-IN", {
       weekday: "long",
@@ -580,147 +678,329 @@
       timeZone: "Asia/Kolkata"
     }).format(new Date());
 
+
   // Search glossary
+
   const glossarySearch = document.getElementById("glossarySearch");
   const glossaryItems = document.querySelectorAll(".glossary-result");
   const noResults = document.getElementById("noResults");
 
   glossarySearch.addEventListener("input", () => {
+
     const query = glossarySearch.value.toLowerCase().trim();
     let visibleCount = 0;
 
     glossaryItems.forEach(item => {
+
       const matches = item.textContent.toLowerCase().includes(query);
+
       item.classList.toggle("hidden", !matches);
+
       if (matches) visibleCount++;
+
     });
 
     noResults.classList.toggle("hidden", visibleCount > 0);
+
   });
-  
-// Load news collected by GitHub Actions
-async function loadDailyNews() {
-  const containers = {
-    indian_politics: {
-      id: "politicsStories",
-      limit: 4
-    },
-    business_economy: {
-      id: "economyStories",
-      limit: 3
-    },
-    world: {
-      id: "worldStories",
-      limit: 3
-    }
-  };
 
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[char]);
-  }
 
-  function formatDate(value) {
-    if (!value) return "Date unavailable";
+  // Load news collected by GitHub Actions
 
-    const date = new Date(value);
+  async function loadDailyNews() {
 
-    if (Number.isNaN(date.getTime())) {
-      return "Date unavailable";
-    }
+    const containers = {
 
-    return new Intl.DateTimeFormat("en-IN", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      timeZone: "Asia/Kolkata"
-    }).format(date);
-  }
+      indian_politics: {
+        id: "politicsStories",
+        limit: 4
+      },
 
-  try {
-    const response = await fetch(
-      "data/latest-news.json?v=" + Date.now()
-    );
+      business_economy: {
+        id: "economyStories",
+        limit: 3
+      },
 
-    if (!response.ok) {
-      throw new Error("News file could not be loaded");
-    }
-
-    const news = await response.json();
-
-    for (const [category, config] of Object.entries(containers)) {
-      const container = document.getElementById(config.id);
-
-      if (!container) continue;
-
-      const stories = [...(news.categories?.[category] || [])];
-
-      stories.sort((a, b) => {
-        return new Date(b.published_at || 0) -
-               new Date(a.published_at || 0);
-      });
-
-      const selected = stories.slice(0, config.limit);
-
-      if (!selected.length) {
-        container.innerHTML =
-          '<div class="empty-card">No stories available in this category yet.</div>';
-        continue;
+      world: {
+        id: "worldStories",
+        limit: 3
       }
 
-      container.innerHTML = selected.map(story => `
-        <article class="story-card">
-          <span class="tag">${escapeHTML(category.replace("_", " "))}</span>
+    };
 
-          <h3>${escapeHTML(story.title)}</h3>
 
-          <p>${escapeHTML(
-            story.description || "The RSS feed did not provide a description. Visit the original article for details."
-          )}</p>
+    // Escape HTML to prevent RSS content from being interpreted as HTML.
 
-          <div class="story-meta">
-            <span class="story-source">${escapeHTML(story.source)}</span>
-            <span>${escapeHTML(formatDate(story.published_at))}</span>
-          </div>
+    function escapeHTML(value) {
 
-          <p>
-            <a class="story-link"
-               href="${escapeHTML(story.url)}"
-               target="_blank"
-               rel="noopener noreferrer">
-              Read original article →
-            </a>
-          </p>
-        </article>
-      `).join("");
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+
     }
 
-    console.log("Daily news loaded successfully.");
 
-  } catch (error) {
-    console.error("News loading error:", error);
+    // Format publication date.
 
-    for (const config of Object.values(containers)) {
-      const container = document.getElementById(config.id);
+    function formatDate(value) {
 
-      if (container) {
-        container.innerHTML = `
-          <div class="empty-card">
-            News could not be loaded. Please try again later.
+      if (!value) return "Date unavailable";
+
+      const date = new Date(value);
+
+      if (Number.isNaN(date.getTime())) {
+        return "Date unavailable";
+      }
+
+      return new Intl.DateTimeFormat("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "Asia/Kolkata"
+      }).format(date);
+
+    }
+
+
+    // Build the key terms section.
+
+    function renderKeyTerms(terms) {
+
+      if (!Array.isArray(terms) || terms.length === 0) {
+        return "";
+      }
+
+      const validTerms = terms.filter(item =>
+        item &&
+        typeof item.term === "string" &&
+        item.term.trim() &&
+        typeof item.explanation === "string" &&
+        item.explanation.trim()
+      );
+
+      if (!validTerms.length) return "";
+
+      return `
+        <div class="briefing-block">
+
+          <h4>Key terms to understand</h4>
+
+          ${validTerms.map(item => `
+            <div class="key-term">
+
+              <strong>${escapeHTML(item.term)}</strong>
+
+              <p>${escapeHTML(item.explanation)}</p>
+
+            </div>
+          `).join("")}
+
+        </div>
+      `;
+
+    }
+
+
+    // Build the AI briefing section.
+
+    function renderBriefing(story) {
+
+      const summary = story.story_summary;
+      const whyItMatters = story.why_it_matters;
+      const background = story.background;
+
+      const hasSummary =
+        typeof summary === "string" && summary.trim();
+
+      const hasWhy =
+        typeof whyItMatters === "string" && whyItMatters.trim();
+
+      const hasBackground =
+        typeof background === "string" && background.trim();
+
+      const hasKeyTerms =
+        Array.isArray(story.key_terms) && story.key_terms.length > 0;
+
+      const isComplete = story.briefing_status === "complete";
+
+      // If AI generation failed, show the original RSS description.
+      // Do not display empty AI briefing sections.
+
+      if (!isComplete || !hasSummary) {
+
+        const description = story.description ||
+          "A detailed explanation is not available yet. Visit the original article for more information.";
+
+        return `
+          <div class="briefing-block">
+
+            <h4>Story overview</h4>
+
+            <p>${escapeHTML(description)}</p>
+
+            <span class="briefing-status">
+              RSS source information · AI briefing unavailable
+            </span>
+
           </div>
         `;
-      }
-    }
-  }
-}
 
-loadDailyNews();
+      }
+
+      return `
+
+        <div class="briefing-block">
+
+          <h4>What happened?</h4>
+
+          <p>${escapeHTML(summary)}</p>
+
+          ${hasWhy ? `
+            <h4>Why it matters</h4>
+            <p>${escapeHTML(whyItMatters)}</p>
+          ` : ""}
+
+          ${hasBackground ? `
+            <h4>Background</h4>
+            <p>${escapeHTML(background)}</p>
+          ` : ""}
+
+          ${renderKeyTerms(story.key_terms)}
+
+          <span class="briefing-status">
+            AI-assisted briefing · Based on supplied RSS information
+          </span>
+
+        </div>
+
+      `;
+
+    }
+
+
+    try {
+
+      const response = await fetch(
+        "data/latest-news.json?v=" + Date.now()
+      );
+
+      if (!response.ok) {
+        throw new Error("News file could not be loaded");
+      }
+
+      const news = await response.json();
+
+      for (const [category, config] of Object.entries(containers)) {
+
+        const container = document.getElementById(config.id);
+
+        if (!container) continue;
+
+        const stories = [...(news.categories?.[category] || [])];
+
+        stories.sort((a, b) => {
+          return new Date(b.published_at || 0) -
+                 new Date(a.published_at || 0);
+        });
+
+        const selected = stories.slice(0, config.limit);
+
+        if (!selected.length) {
+
+          container.innerHTML = `
+            <div class="empty-card">
+              <h3>No stories available yet</h3>
+              <p>
+                There are currently no eligible stories in this category.
+                Please check again after the next edition is published.
+              </p>
+            </div>
+          `;
+
+          continue;
+
+        }
+
+
+        // Display each news story.
+
+        container.innerHTML = selected.map(story => `
+
+          <article class="story-card">
+
+            <span class="tag">
+              ${escapeHTML(category.replace("_", " "))}
+            </span>
+
+            <h3>${escapeHTML(story.title)}</h3>
+
+            ${renderBriefing(story)}
+
+            <div class="story-meta">
+
+              <span class="story-source">
+                ${escapeHTML(story.source)}
+              </span>
+
+              <span>
+                ${escapeHTML(formatDate(story.published_at))}
+              </span>
+
+            </div>
+
+            <p>
+              <a class="story-link"
+                 href="${escapeHTML(story.url)}"
+                 target="_blank"
+                 rel="noopener noreferrer">
+
+                Read original article →
+
+              </a>
+            </p>
+
+          </article>
+
+        `).join("");
+
+      }
+
+      console.log("Daily news and AI briefings loaded successfully.");
+
+    } catch (error) {
+
+      console.error("News loading error:", error);
+
+      for (const config of Object.values(containers)) {
+
+        const container = document.getElementById(config.id);
+
+        if (container) {
+
+          container.innerHTML = `
+            <div class="empty-card">
+              News could not be loaded. Please try again later.
+            </div>
+          `;
+
+        }
+
+      }
+
+    }
+
+  }
+
+
+  // Start loading the daily edition.
+
+  loadDailyNews();
 
 </script>
+
 </body>
 </html>
