@@ -219,6 +219,13 @@ IMPORTANT ACCURACY RULES:
 6. If information is insufficient, clearly say so.
 7. Do not invent historical background.
 8. Do not invent explanations for people, organisations or political parties.
+9. Do not explain why something matters using generic assumptions.
+10. If the supplied information does not establish an impact,
+    say that the impact cannot be determined from the information provided.
+11. Never add dates, locations, organisations or events from memory.
+12. Do not repeat the headline just to fill the required sentence count.
+13. Do not generate code, Markdown fences or extra explanations.
+14. Return only the requested JSON object.
 
 Return ONLY one valid JSON object.
 
@@ -280,8 +287,6 @@ SOURCE:
             raise ValueError("Cloudflare returned an empty response.")
 
         # Extract the first JSON object from the AI response.
-        print("DEBUG: Raw AI response:")
-        print(repr(ai_text[:3000]))
         start = ai_text.find("{")
 
         if start == -1:
