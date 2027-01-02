@@ -3,6 +3,8 @@ name: Test RSS News Collector
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "30 22 * * *"
 
 permissions:
   contents: write
