@@ -274,15 +274,15 @@ for story in unique_stories:
 
     fresh_stories.append(story)
 
-print("\n--- STORY FILTER DIAGNOSTICS ---")
-print("Total unique stories:", len(unique_stories))
-print("Missing publication dates:", missing_dates)
-print("Invalid publication dates:", invalid_dates)
-print("Older than 24 hours:", old_stories)
-print("Future publication dates:", future_stories)
-print("Already shown:", already_seen)
-print("Fresh and eligible:", len(fresh_stories))
-print("--------------------------------")
+    print("\n--- STORY FILTER DIAGNOSTICS ---")
+    print("Total unique stories:", len(unique_stories))
+    print("Missing publication dates:", missing_dates)
+    print("Invalid publication dates:", invalid_dates)
+    print("Older than 24 hours:", old_stories)
+    print("Future publication dates:", future_stories)
+    print("Already shown:", already_seen)
+    print("Fresh and eligible:", len(fresh_stories))
+    print("--------------------------------")
 
 
     # Group stories by category.
