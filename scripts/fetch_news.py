@@ -1,3 +1,4 @@
+
 import json
 import re
 import os
@@ -118,6 +119,7 @@ def make_story(entry, feed):
     story_id = hashlib.sha256(
         link.rstrip("/").lower().encode("utf-8")
     ).hexdigest()[:16]
+
     # Temporary debugging: check Economic Times category assignment
     if "Economic Times" in feed["name"]:
         print(
@@ -188,7 +190,6 @@ def parse_published_date(value):
 
     except (ValueError, TypeError):
         return None
-
 
 
 def generate_briefing(story):
@@ -425,7 +426,6 @@ SOURCE:
         return False
 
 
-
 def main():
     with FEEDS_FILE.open("r", encoding="utf-8") as file:
         config = json.load(file)
@@ -480,6 +480,18 @@ def main():
         if not duplicate_headline:
             seen_urls.add(key)
             unique_stories.append(story)
+
+    # Display unique story counts by category.
+    print("\n--- UNIQUE STORIES BY CATEGORY ---")
+
+    for category in ["indian_politics", "business_economy", "world"]:
+        count = sum(
+            1 for story in unique_stories
+            if story["category"] == category
+        )
+        print(f"{category}: {count}")
+
+    print("----------------------------------\n")
 
     # Load previously selected stories.
     seen_stories = load_seen_stories()
@@ -554,6 +566,7 @@ def main():
         "business_economy": [],
         "world": []
     }
+
     print("\n--- CATEGORY DIAGNOSTICS ---")
 
     for story in fresh_stories:
