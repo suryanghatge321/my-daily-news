@@ -2,6 +2,7 @@
 import json
 import re
 import hashlib
+from difflib import SequenceMatcher
 import html
 import time
 from pathlib import Path
@@ -26,6 +27,7 @@ HOMEPAGE_LIMITS = {
 
 FRESHNESS_HOURS = 24
 SEEN_RETENTION_DAYS = 30
+HEADLINE_SIMILARITY_THRESHOLD = 0.85
 TIMEOUT_SECONDS = 20
 
 
@@ -34,6 +36,26 @@ def clean_text(value):
     value = html.unescape(str(value or ""))
     value = re.sub(r"<[^>]+>", " ", value)
     return re.sub(r"\s+", " ", value).strip()
+def normalize_headline(title):
+    """Normalize headlines before comparing them."""
+    title = clean_text(title).lower()
+    title = re.sub(r"[^a-z0-9\s]", " ", title)
+    return re.sub(r"\s+", " ", title).strip()
+
+
+def headlines_are_similar(title1, title2):
+    """Check whether two headlines are highly similar."""
+    first = normalize_headline(title1)
+    second = normalize_headline(title2)
+
+    if not first or not second:
+        return False
+
+    similarity = SequenceMatcher(
+        None, first, second
+    ).ratio()
+
+    return similarity >= HEADLINE_SIMILARITY_THRESHOLD 
 
 
 def fetch_feed(feed):
@@ -174,16 +196,29 @@ def main():
             })
             print(f"  FAILED: {error}")
 
-    # Remove duplicate URLs.
+    # Remove duplicate URLs and highly similar headlines.
     unique_stories = []
     seen_urls = set()
 
     for story in stories:
         key = story["url"].rstrip("/").lower()
 
-        if key not in seen_urls:
-            seen_urls.add(key)
-            unique_stories.append(story)
+        if key in seen_urls:
+            continue
+
+    # Check for a similar headline in the same category.
+    duplicate_headline = any(
+        existing["category"] == story["category"]
+        and headlines_are_similar(
+            existing["title"],
+            story["title"]
+        )
+        for existing in unique_stories
+    )
+
+    if not duplicate_headline:
+        seen_urls.add(key)
+        unique_stories.append(story)
 
     # Load previously selected stories.
     seen_stories = load_seen_stories()
