@@ -97,6 +97,8 @@ def get_date(entry):
 
 
 def make_story(entry, feed):
+    """Create a story with original RSS information and briefing placeholders."""
+
     title = clean_text(entry.get("title"))
     link = str(entry.get("link", "")).strip()
 
@@ -115,12 +117,24 @@ def make_story(entry, feed):
 
     return {
         "id": story_id,
+
+        # Original RSS information
         "title": title,
         "description": description,
         "url": link,
         "source": feed["name"],
         "category": feed["category"],
-        "published_at": published
+        "published_at": published,
+
+        # Structured briefing fields
+        "story_summary": None,
+        "why_it_matters": None,
+        "background": None,
+        "key_terms": [],
+
+        # Indicates that the briefing has not yet been generated.
+        "briefing_status": "pending",
+        "briefing_method": None
     }
 
 
