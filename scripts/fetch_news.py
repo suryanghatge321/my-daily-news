@@ -118,6 +118,16 @@ def make_story(entry, feed):
     story_id = hashlib.sha256(
         link.rstrip("/").lower().encode("utf-8")
     ).hexdigest()[:16]
+    # Temporary debugging: check Economic Times category assignment
+    if "Economic Times" in feed["name"]:
+        print(
+            "DEBUG ECONOMY:",
+            feed["name"],
+            "| Category:",
+            feed["category"],
+            "| Title:",
+            title
+        )
 
     return {
         "id": story_id,
